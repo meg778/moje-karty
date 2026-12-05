@@ -10,8 +10,11 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Knihovny pro generování ostrého vektorového QR a čárového kódu -->
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <!-- Knihovna pro čtení QR a čárových kódů přímo z nahrané fotky/screenshotu -->
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 </head>
 <body>
 
@@ -42,7 +45,7 @@
     </div>
   </main>
 
-  <!-- PLOVOUCÍ SPODNÍ LIŠTA PRO SNADNÉ PŘIDÁNÍ JEDNÍM PALCEM -->
+  <!-- PLOVOUCÍ SPODNÍ LIŠTA -->
   <div class="bottom-bar">
     <button id="btnOpenAdd" class="btn-primary">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -73,15 +76,10 @@
         <div class="code-box" id="codeDisplayArea"></div>
         <div class="card-number-text" id="viewCodeNumber"></div>
       </div>
-
-      <a id="btnOpenExternalApp" href="#" target="_blank" class="btn-external hidden">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-        <span id="extAppLabel">Otevřít aplikaci obchodu</span>
-      </a>
     </div>
   </div>
 
-  <!-- MODAL 2: PŘIDÁNÍ / ÚPRAVA KARTY -->
+  <!-- MODAL 2: CHYTRÉ PŘIDÁNÍ / ÚPRAVA KARTY -->
   <div id="formModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseForm" class="btn-pill">
@@ -95,27 +93,46 @@
     <form id="cardForm" class="form-body">
       <input type="hidden" id="cardId" />
 
+      <!-- KROK 1: NAHRÁT SNÍMEK (AUTOMATICKÉ ROZPOZNÁNÍ) -->
+      <div class="form-card highlight-card">
+        <label class="field-label">1. Nahrajte snímek nebo fotku karty</label>
+        <label class="upload-dropzone" id="uploadDropzone">
+          <input type="file" id="codeImageInput" accept="image/*" hidden />
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Vybrat snímek obrazovky / fotku</span>
+          <small>Systém sám přečte kód, číslo i pozná obchod</small>
+        </label>
+
+        <div id="scanStatus" class="scan-status hidden"></div>
+      </div>
+
+      <!-- KROK 2: AUTOMATICKY VYPLNĚNÉ ÚDAJE (LZE UPRAVIT) -->
       <div class="form-card">
-        <label class="field-label">1. Obchod</label>
+        <label class="field-label">2. Rozpoznaný obchod a barva</label>
         <select id="presetStore" class="input-field">
-          <option value="">— Vybrat ze seznamu nebo zadat vlastní —</option>
-          <option value="Lidl|#1d4ed8|lidlplus://">Lidl (včetně Lidl Plus)</option>
-          <option value="Kaufland|#b91c1c|kaufland://">Kaufland</option>
-          <option value="Tesco|#dc2626|tescoclubcard://">Tesco Clubcard</option>
-          <option value="Albert|#0284c7|muj-albert://">Můj Albert</option>
-          <option value="Billa|#d97706|billa://">Billa</option>
-          <option value="Penny|#be123c|penny://">Penny</option>
-          <option value="dm drogerie|#3730a3|dm://">dm drogerie</option>
-          <option value="Rossmann|#9f1239|rossmann://">Rossmann</option>
-          <option value="Dr.Max|#15803d|">Dr.Max lékárna</option>
-          <option value="BENU|#b91c1c|">BENU lékárna</option>
-          <option value="IKEA Family|#1e40af|ikea://">IKEA Family</option>
+          <option value="">— Vybrat obchod ze seznamu —</option>
+          <option value="Lidl|#1d4ed8">Lidl</option>
+          <option value="Kaufland|#b91c1c">Kaufland</option>
+          <option value="Tesco|#dc2626">Tesco Clubcard</option>
+          <option value="Albert|#0284c7">Můj Albert</option>
+          <option value="Billa|#d97706">Billa</option>
+          <option value="Penny|#be123c">Penny</option>
+          <option value="dm drogerie|#3730a3">dm drogerie</option>
+          <option value="Rossmann|#9f1239">Rossmann</option>
+          <option value="Dr.Max|#15803d">Dr.Max lékárna</option>
+          <option value="BENU|#b91c1c">BENU lékárna</option>
+          <option value="IKEA Family|#1e40af">IKEA Family</option>
+          <option value="Decathlon|#0284c7">Decathlon</option>
+          <option value="Datart|#b91c1c">Datart</option>
+          <option value="Alza|#15803d">Alza</option>
+          <option value="Shell|#d97706">Shell ClubSmart</option>
+          <option value="MOL|#15803d">MOL Move</option>
+          <option value="Orlen|#b91c1c">Orlen Tankarta</option>
         </select>
 
         <input type="text" id="storeName" class="input-field" placeholder="Název obchodu (např. Lidl)" required />
 
-        <label class="field-label" style="margin-top: 16px;">Barva kartičky</label>
-        <div class="color-swatches" id="colorSwatches">
+        <div class="color-swatches" id="colorSwatches" style="margin-top: 10px;">
           <button type="button" class="swatch active" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Modrá"></button>
           <button type="button" class="swatch" data-color="#15803d" style="background:#15803d" aria-label="Zelená"></button>
           <button type="button" class="swatch" data-color="#b91c1c" style="background:#b91c1c" aria-label="Červená"></button>
@@ -127,45 +144,32 @@
         <input type="hidden" id="storeColor" value="#1d4ed8" />
       </div>
 
+      <!-- KROK 3: VYGENEROVANÝ ČISTÝ KÓD A ČÍSLO -->
       <div class="form-card">
-        <label class="field-label">2. Způsob zadání kódu</label>
-        <div class="radio-group">
-          <label class="radio-card">
-            <input type="radio" name="codeMode" value="image" checked />
-            <span>📸 Nahrát fotku / screenshot kódu</span>
+        <label class="field-label">3. Načtený kód karty</label>
+        
+        <div class="type-toggle">
+          <label class="toggle-pill">
+            <input type="radio" name="codeFormat" value="qr" checked />
+            <span>QR kód</span>
           </label>
-          <label class="radio-card">
-            <input type="radio" name="codeMode" value="qr" />
-            <span>📱 Vygenerovat QR kód z čísla</span>
-          </label>
-          <label class="radio-card">
-            <input type="radio" name="codeMode" value="barcode" />
-            <span>|||| Vygenerovat čárový kód z čísla</span>
+          <label class="toggle-pill">
+            <input type="radio" name="codeFormat" value="barcode" />
+            <span>Čárový kód</span>
           </label>
         </div>
 
-        <div id="imageInputSection" class="input-section">
-          <label class="upload-dropzone">
-            <input type="file" id="codeImageInput" accept="image/*" hidden />
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            <span>Vybrat obrázek z galerie</span>
-          </label>
-          <p class="helper-text">Tip: Udělejte screenshot QR kódu v aplikaci obchodu a nahrajte ho sem.</p>
-          <img id="imagePreview" class="preview-img hidden" alt="Náhled kódu" />
-        </div>
+        <input type="text" id="codeValueInput" class="input-field code-input-mono" placeholder="Číslo nebo obsah kódu (vyplní se ze snímku)" required />
 
-        <div id="textInputSection" class="input-section hidden">
-          <input type="text" id="codeValueInput" class="input-field" placeholder="Zadejte číslo pod čárovým kódem" />
+        <!-- Živý náhled nově vygenerované čisté karty -->
+        <div id="liveCodePreviewBox" class="live-preview-box hidden">
+          <span class="preview-badge">Náhled nové čisté karty</span>
+          <div id="liveCodeRender" class="live-code-render"></div>
+          <div id="liveCodeNumber" class="live-code-number"></div>
         </div>
       </div>
 
-      <div class="form-card">
-        <label class="field-label">3. Odkaz na aplikaci obchodu (nepovinné)</label>
-        <input type="text" id="appLinkInput" class="input-field" placeholder="Např. lidlplus:// nebo https://..." />
-        <p class="helper-text">Přidá pod kartu tlačítko pro okamžité otevření kupónů v původní aplikaci.</p>
-      </div>
-
-      <button type="submit" class="btn-primary" style="margin-top: 8px;">Uložit kartu</button>
+      <button type="submit" class="btn-primary" style="margin-top: 8px;">Uložit čistou kartu</button>
       <button type="button" id="btnDeleteCard" class="btn-danger hidden">Smazat tuto kartu</button>
     </form>
   </div>
@@ -185,7 +189,7 @@
       <div class="form-card">
         <h3 style="margin-top:0; font-size:1.15rem;">Bezpečně v paměti telefonu</h3>
         <p class="helper-text" style="font-size:1rem; line-height:1.5; color:#475569;">
-          Všechny karty i obrázky kódů jsou uložené přímo v tomto telefonu a fungují i bez internetu.
+          Všechny karty jsou uložené přímo v tomto telefonu a fungují i bez internetu.
         </p>
         <p class="helper-text" style="font-size:1rem; line-height:1.5; color:#475569;">
           <strong>Přenos do jiného mobilu:</strong> Karty můžete připravit u sebe, uložit zálohu a poslat ji mamce přes WhatsApp nebo Messenger.

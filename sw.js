@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moje-karty-offline-v2';
+const CACHE_NAME = 'moje-karty-offline-v3';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -8,7 +8,8 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './icon.svg',
   'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js',
-  'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'
+  'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+  'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,6 +1,6 @@
 # Moje Karty (Minimalistická offline PWA alternativa za Stocard)
 
-Čistá, klidná a přehledná webová aplikace (PWA) pro správu věrnostních karet bez reklam a s plnou offline podporou.
+Čistá, klidná a přehledná webová aplikace (PWA) pro správu věrnostních karet s automatickým čtením QR/čárových kódů ze snímků obrazovky.
 
 ## Nasazení na GitHub a Vercel
 1. Nahrajte všech **7 souborů** z této složky přímo do kořene repozitáře na GitHubu.
