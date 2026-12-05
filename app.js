@@ -10,7 +10,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "a3-sport",
     "abbr": "AS",
-    "wiki_url": ""
   },
   {
     "name": "Albert",
@@ -20,7 +19,6 @@ const CATALOG_STORES = [
     "color": "#0082c8",
     "slug": "albert",
     "abbr": "AL",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Logo.png"
   },
   {
     "name": "Alza.cz",
@@ -30,7 +28,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "alza-cz",
     "abbr": "AC",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alza.cz_logo.svg"
   },
   {
     "name": "Asko Nábytek",
@@ -70,7 +67,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "bata",
     "abbr": "BA",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bata_logo.svg"
   },
   {
     "name": "Bauhaus",
@@ -80,7 +76,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "bauhaus",
     "abbr": "BA",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bauhaus_logo.svg"
   },
   {
     "name": "Benu lékárna",
@@ -90,7 +85,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "benu-lekarna",
     "abbr": "BL",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BENU_Logo.svg"
   },
   {
     "name": "Billa",
@@ -100,7 +94,6 @@ const CATALOG_STORES = [
     "color": "#c8102e",
     "slug": "billa",
     "abbr": "BI",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Billa_logo.svg"
   },
   {
     "name": "Burger King",
@@ -110,7 +103,6 @@ const CATALOG_STORES = [
     "color": "#c05621",
     "slug": "burger-king",
     "abbr": "BK",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Burger_King_2020.svg"
   },
   {
     "name": "C&A",
@@ -120,7 +112,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "c-a",
     "abbr": "C&",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/C&A_logo.svg"
   },
   {
     "name": "CCC",
@@ -140,7 +131,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "ceske-drahy",
     "abbr": "CD",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceske_drahy_logo.svg"
   },
   {
     "name": "Cinema City",
@@ -170,7 +160,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "coop",
     "abbr": "CO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coop_logo.svg"
   },
   {
     "name": "Costa Coffee",
@@ -180,7 +169,6 @@ const CATALOG_STORES = [
     "color": "#6b2d3e",
     "slug": "costa-coffee",
     "abbr": "CC",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Costa_Coffee_logo.svg"
   },
   {
     "name": "CrossCafe",
@@ -210,7 +198,6 @@ const CATALOG_STORES = [
     "color": "#0082c3",
     "slug": "decathlon",
     "abbr": "DE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Decathlon_Logo.svg"
   },
   {
     "name": "Deichmann",
@@ -220,7 +207,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "deichmann",
     "abbr": "DE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deichmann_Logo.svg"
   },
   {
     "name": "dm drogerie markt",
@@ -230,7 +216,6 @@ const CATALOG_STORES = [
     "color": "#003d99",
     "slug": "dm-drogerie-markt",
     "abbr": "DD",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dm-drogerie-Logo.svg"
   },
   {
     "name": "Douglas",
@@ -240,7 +225,6 @@ const CATALOG_STORES = [
     "color": "#2c7a7b",
     "slug": "douglas",
     "abbr": "DO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas_Logo.svg"
   },
   {
     "name": "Dr. Max",
@@ -250,7 +234,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "dr-max",
     "abbr": "DM",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dr.Max_logo.svg"
   },
   {
     "name": "Dráčik",
@@ -290,7 +273,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "globus",
     "abbr": "GL",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Globus_logo.svg"
   },
   {
     "name": "GrandOptical",
@@ -310,7 +292,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "h-m",
     "abbr": "H&",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/H&M-Logo.svg"
   },
   {
     "name": "Hecht",
@@ -330,7 +311,6 @@ const CATALOG_STORES = [
     "color": "#c05621",
     "slug": "hornbach",
     "abbr": "HO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hornbach_logo.svg"
   },
   {
     "name": "Humanic",
@@ -350,7 +330,6 @@ const CATALOG_STORES = [
     "color": "#0058a3",
     "slug": "ikea",
     "abbr": "IK",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikea_logo.svg"
   },
   {
     "name": "Intersport",
@@ -360,7 +339,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "intersport",
     "abbr": "IN",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Intersport_logo.svg"
   },
   {
     "name": "iStores",
@@ -380,7 +358,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "jysk",
     "abbr": "JY",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/JYSK_logo.svg"
   },
   {
     "name": "Kanzelsberger",
@@ -400,7 +377,6 @@ const CATALOG_STORES = [
     "color": "#c8102e",
     "slug": "kaufland",
     "abbr": "KA",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaufland_Logo.svg"
   },
   {
     "name": "KFC",
@@ -410,7 +386,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "kfc",
     "abbr": "KF",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/KFC_logo.svg"
   },
   {
     "name": "KiK",
@@ -420,7 +395,6 @@ const CATALOG_STORES = [
     "color": "#334155",
     "slug": "kik",
     "abbr": "KI",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/KiK_logo.svg"
   },
   {
     "name": "Knihy Dobrovský",
@@ -450,7 +424,6 @@ const CATALOG_STORES = [
     "color": "#0050aa",
     "slug": "lidl",
     "abbr": "LI",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lidl-Logo.svg"
   },
   {
     "name": "Lindex",
@@ -460,7 +433,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "lindex",
     "abbr": "LI",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lindex_logo.svg"
   },
   {
     "name": "Luxor",
@@ -480,7 +452,6 @@ const CATALOG_STORES = [
     "color": "#1e3a8a",
     "slug": "makro",
     "abbr": "MA",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_AG_Logo.svg"
   },
   {
     "name": "Manufaktura",
@@ -500,7 +471,6 @@ const CATALOG_STORES = [
     "color": "#18181b",
     "slug": "marks-spencer",
     "abbr": "M&",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marks_and_Spencer_logo.svg"
   },
   {
     "name": "McDonald's",
@@ -510,7 +480,6 @@ const CATALOG_STORES = [
     "color": "#c05621",
     "slug": "mcdonald-s",
     "abbr": "MC",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/McDonald's_Golden_Arches.svg"
   },
   {
     "name": "Megapixel",
@@ -530,7 +499,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "mol",
     "abbr": "MO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/MOL_logo.svg"
   },
   {
     "name": "Mountfield",
@@ -560,7 +528,6 @@ const CATALOG_STORES = [
     "color": "#18181b",
     "slug": "new-yorker",
     "abbr": "NY",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Yorker_logo.svg"
   },
   {
     "name": "Notino",
@@ -580,7 +547,6 @@ const CATALOG_STORES = [
     "color": "#c05621",
     "slug": "obi",
     "abbr": "OB",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/OBI_logo.svg"
   },
   {
     "name": "OMV",
@@ -590,7 +556,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "omv",
     "abbr": "OM",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/OMV_logo.svg"
   },
   {
     "name": "Orion domácí potřeby",
@@ -610,7 +575,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "orlen-benzina",
     "abbr": "OB",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Orlen_logo.svg"
   },
   {
     "name": "Orsay",
@@ -630,7 +594,6 @@ const CATALOG_STORES = [
     "color": "#c8102e",
     "slug": "penny-market",
     "abbr": "PM",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Penny_Market_logo_2014.png"
   },
   {
     "name": "Pepco",
@@ -640,7 +603,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "pepco",
     "abbr": "PE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pepco_logo.svg"
   },
   {
     "name": "Pet Center",
@@ -720,7 +682,6 @@ const CATALOG_STORES = [
     "color": "#c8102e",
     "slug": "rossmann",
     "abbr": "RO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rossmann_logo.svg"
   },
   {
     "name": "Sconto Nábytek",
@@ -730,7 +691,6 @@ const CATALOG_STORES = [
     "color": "#c53030",
     "slug": "sconto-nabytek",
     "abbr": "SN",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sconto_logo.svg"
   },
   {
     "name": "Sephora",
@@ -740,7 +700,6 @@ const CATALOG_STORES = [
     "color": "#18181b",
     "slug": "sephora",
     "abbr": "SE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sephora_logo.svg"
   },
   {
     "name": "Shell",
@@ -750,7 +709,6 @@ const CATALOG_STORES = [
     "color": "#c05621",
     "slug": "shell",
     "abbr": "SH",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shell_logo.svg"
   },
   {
     "name": "Sinsay",
@@ -790,7 +748,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "starbucks",
     "abbr": "ST",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Starbucks_Corporation_Logo_2011.svg"
   },
   {
     "name": "Super zoo",
@@ -810,7 +767,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "takko-fashion",
     "abbr": "TF",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Takko_logo.svg"
   },
   {
     "name": "Tchibo",
@@ -820,7 +776,6 @@ const CATALOG_STORES = [
     "color": "#2b6cb0",
     "slug": "tchibo",
     "abbr": "TC",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tchibo_logo.svg"
   },
   {
     "name": "Tesco",
@@ -830,7 +785,6 @@ const CATALOG_STORES = [
     "color": "#00539f",
     "slug": "tesco",
     "abbr": "TE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesco_logo.png"
   },
   {
     "name": "Tescoma",
@@ -870,7 +824,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "yves-rocher",
     "abbr": "YR",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yves_Rocher_logo.svg"
   },
   {
     "name": "Žabka",
@@ -880,7 +833,6 @@ const CATALOG_STORES = [
     "color": "#2f855a",
     "slug": "zabka",
     "abbr": "ZA",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zabka_logo.svg"
   }
 ];
 
