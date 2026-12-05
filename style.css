@@ -1,0 +1,526 @@
+:root {
+  --bg-page: #f6f6f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efefe9;
+  --text-main: #18181b;
+  --text-muted: #64748b;
+  --border-soft: #e4e4e0;
+  --accent: #15803d;
+  --accent-hover: #166534;
+  --danger: #dc2626;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  padding-bottom: 110px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Minimalistická horní hlavička */
+.topbar {
+  background: rgba(246, 246, 244, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.topbar-inner {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-subtitle {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.offline-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.icon-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+  background: var(--bg-subtle);
+}
+
+.container {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+/* Čisté vyhledávací pole */
+.search-wrapper {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 16px 18px 16px 46px;
+  font-size: 1.08rem;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-wrapper input:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+}
+
+/* Karty obchodů – čisté bílé dlaždice s barevným akcentem (výborná čitelnost) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.store-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 132px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.store-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--card-accent, #1d4ed8);
+}
+
+.store-card:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+.store-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.store-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--card-accent, #1d4ed8);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
+}
+
+.app-dot {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.store-name {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 14px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+/* Plovoucí spodní lišta pro snadné ovládání jednou rukou */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 20px 22px;
+  background: linear-gradient(to top, var(--bg-page) 75%, rgba(246, 246, 244, 0));
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+
+.bottom-bar .btn-primary {
+  max-width: 540px;
+  box-shadow: 0 10px 25px rgba(21, 128, 61, 0.25);
+}
+
+/* Tlačítka */
+.btn-primary, .btn-secondary, .btn-danger, .btn-external {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px 20px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn-primary:active, .btn-secondary:active, .btn-external:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  margin-top: 12px;
+}
+
+.btn-danger {
+  background: #fef2f2;
+  color: var(--danger);
+  border: 1px solid #fecaca;
+  margin-top: 14px;
+}
+
+.btn-external {
+  background: #0f172a;
+  color: #ffffff;
+  margin-top: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Modální okna */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-page);
+  z-index: 100;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.modal-title-center {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Detail karty u pokladny */
+.view-body {
+  padding: 10px 20px 36px;
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.store-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.store-initial {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #1d4ed8;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.store-banner h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.scan-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 26px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.scan-hint {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+
+.code-box {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 210px;
+}
+
+.code-box img, .code-box canvas, .code-box svg {
+  max-width: 100%;
+  max-height: 290px;
+  height: auto;
+}
+
+.card-number-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-top: 14px;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Formuláře */
+.form-body {
+  padding: 10px 20px 40px;
+  max-width: 580px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+  color: var(--text-main);
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #94a3b8;
+  background: #ffffff;
+}
+
+/* Výběr přednastavených příjemných barev */
+.color-swatches {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.swatch.active {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--text-main);
+}
+
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.radio-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  margin-top: 10px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.helper-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+.preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 14px;
+  margin: 12px auto 0;
+  border: 1px solid var(--border-soft);
+}

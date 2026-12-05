@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fbfbfa" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Moje Karty</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- HLAVNÍ OBRAZOVKA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="topbar-subtitle">Věrnostní peněženka</span>
+        <h1>Moje Karty</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="offlineBadge" class="offline-badge hidden">Offline režim</span>
+        <button id="btnSettings" class="icon-btn" aria-label="Záloha a nastavení" title="Záloha karet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-wrapper">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchInput" placeholder="Hledat obchod (např. Lidl, Tesco)..." autocomplete="off" />
+    </div>
+
+    <div id="cardsGrid" class="cards-grid">
+      <!-- Karty se vykreslí automaticky -->
+    </div>
+  </main>
+
+  <!-- PLOVOUCÍ SPODNÍ LIŠTA PRO SNADNÉ PŘIDÁNÍ JEDNÍM PALCEM -->
+  <div class="bottom-bar">
+    <button id="btnOpenAdd" class="btn-primary">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>Přidat novou kartu</span>
+    </button>
+  </div>
+
+  <!-- MODAL 1: ZOBRAZENÍ KARTY U POKLADNY -->
+  <div id="viewModal" class="modal hidden">
+    <div class="modal-header">
+      <button id="btnCloseView" class="btn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Zpět</span>
+      </button>
+      <button id="btnEditCard" class="icon-btn" aria-label="Upravit kartu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      </button>
+    </div>
+
+    <div class="view-body">
+      <div class="store-banner" id="viewBanner">
+        <span class="store-initial" id="viewInitial">L</span>
+        <h2 id="viewTitle">Lidl</h2>
+      </div>
+
+      <div class="scan-card">
+        <p class="scan-hint">Přiložte kód ke čtečce u pokladny</p>
+        <div class="code-box" id="codeDisplayArea"></div>
+        <div class="card-number-text" id="viewCodeNumber"></div>
+      </div>
+
+      <a id="btnOpenExternalApp" href="#" target="_blank" class="btn-external hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        <span id="extAppLabel">Otevřít aplikaci obchodu</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PŘIDÁNÍ / ÚPRAVA KARTY -->
+  <div id="formModal" class="modal hidden">
+    <div class="modal-header">
+      <button id="btnCloseForm" class="btn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <span>Zrušit</span>
+      </button>
+      <h2 id="formTitle" class="modal-title-center">Nová karta</h2>
+      <div style="width: 78px;"></div>
+    </div>
+
+    <form id="cardForm" class="form-body">
+      <input type="hidden" id="cardId" />
+
+      <div class="form-card">
+        <label class="field-label">1. Obchod</label>
+        <select id="presetStore" class="input-field">
+          <option value="">— Vybrat ze seznamu nebo zadat vlastní —</option>
+          <option value="Lidl|#1d4ed8|lidlplus://">Lidl (včetně Lidl Plus)</option>
+          <option value="Kaufland|#b91c1c|kaufland://">Kaufland</option>
+          <option value="Tesco|#dc2626|tescoclubcard://">Tesco Clubcard</option>
+          <option value="Albert|#0284c7|muj-albert://">Můj Albert</option>
+          <option value="Billa|#d97706|billa://">Billa</option>
+          <option value="Penny|#be123c|penny://">Penny</option>
+          <option value="dm drogerie|#3730a3|dm://">dm drogerie</option>
+          <option value="Rossmann|#9f1239|rossmann://">Rossmann</option>
+          <option value="Dr.Max|#15803d|">Dr.Max lékárna</option>
+          <option value="BENU|#b91c1c|">BENU lékárna</option>
+          <option value="IKEA Family|#1e40af|ikea://">IKEA Family</option>
+        </select>
+
+        <input type="text" id="storeName" class="input-field" placeholder="Název obchodu (např. Lidl)" required />
+
+        <label class="field-label" style="margin-top: 16px;">Barva kartičky</label>
+        <div class="color-swatches" id="colorSwatches">
+          <button type="button" class="swatch active" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Modrá"></button>
+          <button type="button" class="swatch" data-color="#15803d" style="background:#15803d" aria-label="Zelená"></button>
+          <button type="button" class="swatch" data-color="#b91c1c" style="background:#b91c1c" aria-label="Červená"></button>
+          <button type="button" class="swatch" data-color="#d97706" style="background:#d97706" aria-label="Jantarová"></button>
+          <button type="button" class="swatch" data-color="#6d28d9" style="background:#6d28d9" aria-label="Fialová"></button>
+          <button type="button" class="swatch" data-color="#0f766e" style="background:#0f766e" aria-label="Petrolejová"></button>
+          <button type="button" class="swatch" data-color="#334155" style="background:#334155" aria-label="Břidlicová"></button>
+        </div>
+        <input type="hidden" id="storeColor" value="#1d4ed8" />
+      </div>
+
+      <div class="form-card">
+        <label class="field-label">2. Způsob zadání kódu</label>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="codeMode" value="image" checked />
+            <span>📸 Nahrát fotku / screenshot kódu</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="codeMode" value="qr" />
+            <span>📱 Vygenerovat QR kód z čísla</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="codeMode" value="barcode" />
+            <span>|||| Vygenerovat čárový kód z čísla</span>
+          </label>
+        </div>
+
+        <div id="imageInputSection" class="input-section">
+          <label class="upload-dropzone">
+            <input type="file" id="codeImageInput" accept="image/*" hidden />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>Vybrat obrázek z galerie</span>
+          </label>
+          <p class="helper-text">Tip: Udělejte screenshot QR kódu v aplikaci obchodu a nahrajte ho sem.</p>
+          <img id="imagePreview" class="preview-img hidden" alt="Náhled kódu" />
+        </div>
+
+        <div id="textInputSection" class="input-section hidden">
+          <input type="text" id="codeValueInput" class="input-field" placeholder="Zadejte číslo pod čárovým kódem" />
+        </div>
+      </div>
+
+      <div class="form-card">
+        <label class="field-label">3. Odkaz na aplikaci obchodu (nepovinné)</label>
+        <input type="text" id="appLinkInput" class="input-field" placeholder="Např. lidlplus:// nebo https://..." />
+        <p class="helper-text">Přidá pod kartu tlačítko pro okamžité otevření kupónů v původní aplikaci.</p>
+      </div>
+
+      <button type="submit" class="btn-primary" style="margin-top: 8px;">Uložit kartu</button>
+      <button type="button" id="btnDeleteCard" class="btn-danger hidden">Smazat tuto kartu</button>
+    </form>
+  </div>
+
+  <!-- MODAL 3: NASTAVENÍ A ZÁLOHA -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-header">
+      <button id="btnCloseSettings" class="btn-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Zpět</span>
+      </button>
+      <h2 class="modal-title-center">Záloha karet</h2>
+      <div style="width: 78px;"></div>
+    </div>
+
+    <div class="form-body">
+      <div class="form-card">
+        <h3 style="margin-top:0; font-size:1.15rem;">Bezpečně v paměti telefonu</h3>
+        <p class="helper-text" style="font-size:1rem; line-height:1.5; color:#475569;">
+          Všechny karty i obrázky kódů jsou uložené přímo v tomto telefonu a fungují i bez internetu.
+        </p>
+        <p class="helper-text" style="font-size:1rem; line-height:1.5; color:#475569;">
+          <strong>Přenos do jiného mobilu:</strong> Karty můžete připravit u sebe, uložit zálohu a poslat ji mamce přes WhatsApp nebo Messenger.
+        </p>
+
+        <button id="btnExport" class="btn-primary" style="margin-top: 20px;">
+          📤 Stáhnout zálohu karet (Export)
+        </button>
+
+        <label class="btn-secondary">
+          📥 Nahrát karty ze zálohy (Import)
+          <input type="file" id="importInput" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
