@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#ffffff" stroke="#e5e5e0" stroke-width="4"/>
-  <rect x="10" y="10" width="108" height="108" rx="22" fill="#0082c8"/>
-  <text x="64" y="75" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="800">AL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="44" fill="#ffffff"/>
+  <g transform="translate(116, 36)">
+    <ellipse cx="14" cy="34" rx="12" ry="28" transform="rotate(28 14 34)" fill="#0077c8"/>
+    <ellipse cx="32" cy="46" rx="13" ry="34" transform="rotate(58 32 46)" fill="#65b32e"/>
+    <ellipse cx="34" cy="64" rx="13" ry="38" transform="rotate(88 34 64)" fill="#ffd100"/>
+  </g>
+  <text x="128" y="182" text-anchor="middle" fill="#0077c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="64" font-weight="900" letter-spacing="-2">albert</text>
 </svg>

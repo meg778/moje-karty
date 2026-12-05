@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moje-karty-offline-v7';
+const CACHE_NAME = 'moje-karty-offline-v9';
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -10,15 +10,21 @@ const ASSETS_TO_CACHE = [
   "https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js",
   "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js",
   "https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js",
-  "./logos/a3-sport.svg",
+  "./logos/lidl-logo.png",
+  "./logos/kaufland-logo.png",
+  "./logos/penny-logo.jpg",
   "./logos/albert.svg",
+  "./logos/tesco-logo.png",
+  "./logos/dm-logo.png",
+  "./logos/benu-logo.png",
+  "./logos/drmax-logo.png",
+  "./logos/a3-sport.svg",
   "./logos/alza-cz.svg",
   "./logos/asko-nabytek.svg",
   "./logos/bageterie-boulevard.svg",
   "./logos/bambule.svg",
   "./logos/bata.svg",
   "./logos/bauhaus.svg",
-  "./logos/benu-lekarna.svg",
   "./logos/billa.svg",
   "./logos/burger-king.svg",
   "./logos/c-a.svg",
@@ -32,9 +38,7 @@ const ASSETS_TO_CACHE = [
   "./logos/datart.svg",
   "./logos/decathlon.svg",
   "./logos/deichmann.svg",
-  "./logos/dm-drogerie-markt.svg",
   "./logos/douglas.svg",
-  "./logos/dr-max.svg",
   "./logos/dracik.svg",
   "./logos/eurooil.svg",
   "./logos/fokus-optik.svg",
@@ -49,12 +53,10 @@ const ASSETS_TO_CACHE = [
   "./logos/istores.svg",
   "./logos/jysk.svg",
   "./logos/kanzelsberger.svg",
-  "./logos/kaufland.svg",
   "./logos/kfc.svg",
   "./logos/kik.svg",
   "./logos/knihy-dobrovsky.svg",
   "./logos/kosik-cz.svg",
-  "./logos/lidl.svg",
   "./logos/lindex.svg",
   "./logos/luxor.svg",
   "./logos/makro.svg",
@@ -72,7 +74,6 @@ const ASSETS_TO_CACHE = [
   "./logos/orion-domaci-potreby.svg",
   "./logos/orlen-benzina.svg",
   "./logos/orsay.svg",
-  "./logos/penny-market.svg",
   "./logos/pepco.svg",
   "./logos/pet-center.svg",
   "./logos/pilulka.svg",
@@ -92,14 +93,12 @@ const ASSETS_TO_CACHE = [
   "./logos/super-zoo.svg",
   "./logos/takko-fashion.svg",
   "./logos/tchibo.svg",
-  "./logos/tesco.svg",
   "./logos/tescoma.svg",
   "./logos/teta-drogerie.svg",
   "./logos/xxxlutz.svg",
   "./logos/yves-rocher.svg",
   "./logos/zabka.svg"
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
