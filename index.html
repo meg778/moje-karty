@@ -53,6 +53,7 @@
     </section>
   </main>
 
+  <!-- DETAIL KARTY: POUZE NÁZEV TĚSNĚ NAD KÓDEM (BEZ LOGA VEDLE NÁZVU) -->
   <div id="viewModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseView" class="btn-pill">
@@ -66,13 +67,14 @@
 
     <div class="view-body">
       <div class="barcode-stage">
-        <div class="logo-above-code" id="viewLogoAboveCode"></div>
+        <div class="badge-above-code" id="viewBadgeAboveCode"></div>
         <div class="code-box" id="codeDisplayArea"></div>
         <div class="card-number-text" id="viewCodeNumber"></div>
       </div>
     </div>
   </div>
 
+  <!-- PŘIDÁNÍ / ÚPRAVA KARTY -->
   <div id="formModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseForm" class="btn-pill">
@@ -83,25 +85,33 @@
       <div style="width: 72px;"></div>
     </div>
 
+    <!-- KROK 1: FOTOAPARÁT (S MOŽNOSTÍ VZÍT BARVU Z KARTY) NEBO SNÍMEK -->
     <div id="stepCamera" class="form-body">
       <div class="form-card">
-        <div class="step-tag">Krok 1 · Fotoaparát</div>
+        <div class="step-tag">Krok 1 · Fotoaparát nebo snímek</div>
         <h3 class="step-heading">Namiřte na kód karty</h3>
         <p class="helper-text" style="margin-top:0; margin-bottom:14px;">
-          Po načtení kódu se údaje automaticky vyplní.
+          Barvu lze vybrat z karty ve fotoaparátu, extrahovat ze snímku nebo nastavit v paletě.
         </p>
 
         <div class="camera-viewport-wrap">
           <video id="cameraVideo" playsinline muted autoplay class="camera-video"></video>
+          <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
           <div class="camera-reticle" aria-hidden="true"></div>
+        </div>
+
+        <div class="camera-actions-row">
+          <button type="button" id="btnPickColorFromCamera" class="btn-secondary">
+            Vzít barvu z karty v kameře
+          </button>
         </div>
 
         <div id="cameraStatus" class="scan-status loading">
           Spouštím fotoaparát...
         </div>
 
-        <label class="btn-secondary" style="margin-top: 14px;">
-          Vybrat fotku z galerie
+        <label class="btn-secondary" style="margin-top: 12px;">
+          Vybrat snímek z galerie
           <input type="file" id="codeImageInput" accept="image/*" hidden />
         </label>
       </div>
@@ -111,22 +121,47 @@
       </button>
     </div>
 
+    <!-- KROK 2: NÁZEV OBCHODU, PALETA BARVY + KAPÁTKO / EXTRAKCE Z KARTY, KÓD -->
     <form id="cardForm" class="form-body hidden">
       <input type="hidden" id="cardId" />
 
       <div id="autoFillBanner" class="scan-status success hidden" style="margin-top:0; margin-bottom:14px;"></div>
 
       <button type="button" id="btnBackToCamera" class="btn-link-back">
-        Zpět na fotoaparát
+        Zpět na fotoaparát / snímek
       </button>
 
       <div class="form-card">
-        <label class="field-label">Obchod (podle abecedy)</label>
+        <label class="field-label">Obchod</label>
         <select id="presetStore" class="input-field">
-          <option value="">— Vybrat obchod ze seznamu —</option>
+          <option value="">— Vybrat ze seznamu nebo napsat vlastní —</option>
         </select>
 
-        <input type="text" id="storeName" class="input-field" placeholder="Název obchodu" required />
+        <input type="text" id="storeName" class="input-field" placeholder="Nebo napište název obchodu..." required />
+
+        <label class="field-label" style="margin-top: 14px;">Barva karty (paleta, kapátko nebo extrakce z karty)</label>
+
+        <div class="palette-controls">
+          <label class="full-palette-box" title="Celá barevná paleta">
+            <input type="color" id="storeColor" value="#1d4ed8" />
+            <span class="palette-preview-chip" id="colorChip"></span>
+            <span class="palette-hex-label" id="colorHexLabel">#1D4ED8</span>
+          </label>
+
+          <button type="button" id="btnEyedropper" class="btn-tool-pill">
+            Kapátko
+          </button>
+
+          <button type="button" id="btnExtractFromSource" class="btn-tool-pill">
+            Vzít z karty
+          </button>
+        </div>
+
+        <!-- Interaktivní vzorník barev z nahraného snímku nebo kamery pro přesné kliknutí -->
+        <div id="sampledPaletteRow" class="sampled-palette hidden">
+          <span class="sampled-label">Barvy z karty:</span>
+          <div id="sampledSwatches" class="sampled-swatches"></div>
+        </div>
       </div>
 
       <div class="form-card">
@@ -146,7 +181,7 @@
         <input type="text" id="codeValueInput" class="input-field code-input-mono" placeholder="Číslo karty nebo obsah kódu" required />
 
         <div id="liveCodePreviewBox" class="live-preview-box hidden">
-          <div id="liveLogoAboveCode" class="logo-above-code"></div>
+          <div id="liveBadgeAboveCode" class="badge-above-code"></div>
           <div id="liveCodeRender" class="live-code-render"></div>
           <div id="liveCodeNumber" class="live-code-number"></div>
         </div>
@@ -157,6 +192,7 @@
     </form>
   </div>
 
+  <!-- MODAL 3: ZÁLOHA -->
   <div id="settingsModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseSettings" class="btn-pill">
@@ -171,7 +207,7 @@
       <div class="form-card">
         <h3 style="margin-top:0; font-size:1.1rem;">Data v telefonu</h3>
         <p class="helper-text" style="font-size:0.98rem; line-height:1.5; color:#475569;">
-          Karty jsou uložené v paměti telefonu a fungují offline.
+          Karty jsou uložené v paměti telefonu a fungují plně offline.
         </p>
         <button id="btnExport" class="btn-primary" style="margin-top: 16px;">
           Exportovat karty

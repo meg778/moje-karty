@@ -1,838 +1,534 @@
-const STORAGE_KEY = 'moje_vernostni_karty_v5';
-const RECENT_KEY = 'moje_vernostni_karty_recent_v2';
+const STORAGE_KEY = 'moje_vernostni_karty_v9';
+const RECENT_KEY = 'moje_vernostni_karty_recent_v5';
 
 const CATALOG_STORES = [
   {
     "name": "A3 Sport",
     "program": "A3 Sport",
     "domain": "a3sport.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "a3-sport",
-    "abbr": "AS",
+    "color": "#c8102e"
   },
   {
     "name": "Albert",
     "program": "Můj Albert",
     "domain": "albert.cz",
-    "wiki_file": "Albert_Logo.png",
-    "color": "#0082c8",
-    "slug": "albert",
-    "abbr": "AL",
+    "color": "#0077c8"
   },
   {
     "name": "Alza.cz",
     "program": "AlzaPlus+",
     "domain": "alza.cz",
-    "wiki_file": "Alza.cz_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "alza-cz",
-    "abbr": "AC",
+    "color": "#15803d"
   },
   {
     "name": "Asko Nábytek",
     "program": "Asko Klub",
     "domain": "asko-nabytek.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "asko-nabytek",
-    "abbr": "AN",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Bageterie Boulevard",
     "program": "BB Klub",
     "domain": "bb.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "bageterie-boulevard",
-    "abbr": "BB",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Bambule",
     "program": "Klub Království hraček",
     "domain": "bambule.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "bambule",
-    "abbr": "BA",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Baťa",
     "program": "Baťa klub",
     "domain": "bata.cz",
-    "wiki_file": "Bata_logo.svg",
-    "color": "#c53030",
-    "slug": "bata",
-    "abbr": "BA",
+    "color": "#c8102e"
   },
   {
     "name": "Bauhaus",
     "program": "Plus Card",
     "domain": "bauhaus.cz",
-    "wiki_file": "Bauhaus_logo.svg",
-    "color": "#c53030",
-    "slug": "bauhaus",
-    "abbr": "BA",
+    "color": "#c8102e"
   },
   {
     "name": "Benu lékárna",
     "program": "Benu Plus",
     "domain": "benu.cz",
-    "wiki_file": "BENU_Logo.svg",
-    "color": "#2f855a",
-    "slug": "benu-lekarna",
-    "abbr": "BL",
+    "color": "#15803d"
   },
   {
     "name": "Billa",
     "program": "Billa Klub",
     "domain": "billa.cz",
-    "wiki_file": "Billa_logo.svg",
-    "color": "#c8102e",
-    "slug": "billa",
-    "abbr": "BI",
+    "color": "#d97706"
   },
   {
     "name": "Burger King",
     "program": "MyBurgerKing",
     "domain": "burgerking.cz",
-    "wiki_file": "Burger_King_2020.svg",
-    "color": "#c05621",
-    "slug": "burger-king",
-    "abbr": "BK",
+    "color": "#d97706"
   },
   {
     "name": "C&A",
     "program": "C&A for you",
     "domain": "c-and-a.com",
-    "wiki_file": "C&A_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "c-a",
-    "abbr": "C&",
+    "color": "#1d4ed8"
   },
   {
     "name": "CCC",
     "program": "Klub CCC",
     "domain": "ccc.eu",
-    "wiki_file": "",
-    "color": "#18181b",
-    "slug": "ccc",
-    "abbr": "CC",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "České dráhy",
     "program": "ČD Body / In Karta",
     "domain": "cd.cz",
-    "wiki_file": "Ceske_drahy_logo.svg",
-    "color": "#2f855a",
-    "slug": "ceske-drahy",
-    "abbr": "CD",
+    "color": "#0f766e"
   },
   {
     "name": "Cinema City",
     "program": "Cinema City Club",
     "domain": "cinemacity.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "cinema-city",
-    "abbr": "CC",
-    "wiki_url": ""
+    "color": "#d97706"
   },
   {
     "name": "CineStar",
     "program": "CineStar Club",
     "domain": "cinestar.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "cinestar",
-    "abbr": "CI",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "COOP",
     "program": "COOP Klub",
     "domain": "coop.cz",
-    "wiki_file": "Coop_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "coop",
-    "abbr": "CO",
+    "color": "#1d4ed8"
   },
   {
     "name": "Costa Coffee",
     "program": "Costa Coffee Club",
     "domain": "costa-coffee.cz",
-    "wiki_file": "Costa_Coffee_logo.svg",
-    "color": "#6b2d3e",
-    "slug": "costa-coffee",
-    "abbr": "CC",
+    "color": "#6d28d9"
   },
   {
     "name": "CrossCafe",
     "program": "CrossCard",
     "domain": "crosscafe.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "crosscafe",
-    "abbr": "CR",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Datart",
     "program": "VIP program",
     "domain": "datart.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "datart",
-    "abbr": "DA",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Decathlon",
     "program": "Decathlon členství",
     "domain": "decathlon.cz",
-    "wiki_file": "Decathlon_Logo.svg",
-    "color": "#0082c3",
-    "slug": "decathlon",
-    "abbr": "DE",
+    "color": "#1d4ed8"
   },
   {
     "name": "Deichmann",
     "program": "Deichmann Plus",
     "domain": "deichmann.com",
-    "wiki_file": "Deichmann_Logo.svg",
-    "color": "#c53030",
-    "slug": "deichmann",
-    "abbr": "DE",
+    "color": "#15803d"
   },
   {
     "name": "dm drogerie markt",
     "program": "active beauty",
     "domain": "dm.cz",
-    "wiki_file": "Dm-drogerie-Logo.svg",
-    "color": "#003d99",
-    "slug": "dm-drogerie-markt",
-    "abbr": "DD",
+    "color": "#1d4ed8"
   },
   {
     "name": "Douglas",
     "program": "Douglas Beauty Card",
     "domain": "douglas.cz",
-    "wiki_file": "Douglas_Logo.svg",
-    "color": "#2c7a7b",
-    "slug": "douglas",
-    "abbr": "DO",
+    "color": "#0f766e"
   },
   {
     "name": "Dr. Max",
     "program": "Karta výhod",
     "domain": "drmax.cz",
-    "wiki_file": "Dr.Max_logo.svg",
-    "color": "#2f855a",
-    "slug": "dr-max",
-    "abbr": "DM",
+    "color": "#15803d"
   },
   {
     "name": "Dráčik",
     "program": "Pohádková karta",
     "domain": "dracik.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "dracik",
-    "abbr": "DR",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "EuroOil",
     "program": "Srdcovka",
     "domain": "ceproas.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "eurooil",
-    "abbr": "EU",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Fokus Optik",
     "program": "Fokus Klub",
     "domain": "fokusoptik.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "fokus-optik",
-    "abbr": "FO",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Globus",
     "program": "Globus Bonus",
     "domain": "globus.cz",
-    "wiki_file": "Globus_logo.svg",
-    "color": "#2f855a",
-    "slug": "globus",
-    "abbr": "GL",
+    "color": "#15803d"
   },
   {
     "name": "GrandOptical",
     "program": "GrandOptical",
     "domain": "grandoptical.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "grandoptical",
-    "abbr": "GR",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "H&M",
     "program": "H&M Member",
     "domain": "hm.com",
-    "wiki_file": "H&M-Logo.svg",
-    "color": "#c53030",
-    "slug": "h-m",
-    "abbr": "H&",
+    "color": "#c8102e"
   },
   {
     "name": "Hecht",
     "program": "Hecht",
     "domain": "hecht.cz",
-    "wiki_file": "",
-    "color": "#c05621",
-    "slug": "hecht",
-    "abbr": "HE",
-    "wiki_url": ""
+    "color": "#d97706"
   },
   {
     "name": "Hornbach",
     "program": "Projektová karta",
     "domain": "hornbach.cz",
-    "wiki_file": "Hornbach_logo.svg",
-    "color": "#c05621",
-    "slug": "hornbach",
-    "abbr": "HO",
+    "color": "#d97706"
   },
   {
     "name": "Humanic",
     "program": "Humanic Club",
     "domain": "humanic.net",
-    "wiki_file": "",
-    "color": "#334155",
-    "slug": "humanic",
-    "abbr": "HU",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "IKEA",
     "program": "IKEA Family",
     "domain": "ikea.com",
-    "wiki_file": "Ikea_logo.svg",
-    "color": "#0058a3",
-    "slug": "ikea",
-    "abbr": "IK",
+    "color": "#1d4ed8"
   },
   {
     "name": "Intersport",
     "program": "Intersport Klub",
     "domain": "intersport.cz",
-    "wiki_file": "Intersport_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "intersport",
-    "abbr": "IN",
+    "color": "#1d4ed8"
   },
   {
     "name": "iStores",
     "program": "iStores",
     "domain": "istores.cz",
-    "wiki_file": "",
-    "color": "#334155",
-    "slug": "istores",
-    "abbr": "IS",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "JYSK",
     "program": "JYSK",
     "domain": "jysk.cz",
-    "wiki_file": "JYSK_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "jysk",
-    "abbr": "JY",
+    "color": "#1d4ed8"
   },
   {
     "name": "Kanzelsberger",
     "program": "Kanzelsberger Klub",
     "domain": "kanzelsberger.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "kanzelsberger",
-    "abbr": "KA",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Kaufland",
     "program": "Kaufland Card",
     "domain": "kaufland.cz",
-    "wiki_file": "Kaufland_Logo.svg",
-    "color": "#c8102e",
-    "slug": "kaufland",
-    "abbr": "KA",
+    "color": "#c8102e"
   },
   {
     "name": "KFC",
     "program": "KFC",
     "domain": "kfc.cz",
-    "wiki_file": "KFC_logo.svg",
-    "color": "#c53030",
-    "slug": "kfc",
-    "abbr": "KF",
+    "color": "#c8102e"
   },
   {
     "name": "KiK",
     "program": "myKiK",
     "domain": "kik.cz",
-    "wiki_file": "KiK_logo.svg",
-    "color": "#334155",
-    "slug": "kik",
-    "abbr": "KI",
+    "color": "#c8102e"
   },
   {
     "name": "Knihy Dobrovský",
     "program": "Klub Knihy Dobrovský",
     "domain": "knihydobrovsky.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "knihy-dobrovsky",
-    "abbr": "KD",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Košík.cz",
     "program": "Plná péče",
     "domain": "kosik.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "kosik-cz",
-    "abbr": "KC",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Lidl",
     "program": "Lidl Plus",
     "domain": "lidl.cz",
-    "wiki_file": "Lidl-Logo.svg",
-    "color": "#0050aa",
-    "slug": "lidl",
-    "abbr": "LI",
+    "color": "#1d4ed8"
   },
   {
     "name": "Lindex",
     "program": "More at Lindex",
     "domain": "lindex.com",
-    "wiki_file": "Lindex_logo.svg",
-    "color": "#c53030",
-    "slug": "lindex",
-    "abbr": "LI",
+    "color": "#c8102e"
   },
   {
     "name": "Luxor",
     "program": "Knižní klub",
     "domain": "luxor.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "luxor",
-    "abbr": "LU",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Makro",
     "program": "Makro karta",
     "domain": "makro.cz",
-    "wiki_file": "Metro_AG_Logo.svg",
-    "color": "#1e3a8a",
-    "slug": "makro",
-    "abbr": "MA",
+    "color": "#1d4ed8"
   },
   {
     "name": "Manufaktura",
     "program": "Věrnostní program",
     "domain": "manufaktura.cz",
-    "wiki_file": "",
-    "color": "#2c7a7b",
-    "slug": "manufaktura",
-    "abbr": "MA",
-    "wiki_url": ""
+    "color": "#0f766e"
   },
   {
     "name": "Marks & Spencer",
     "program": "M&S Club",
     "domain": "marksandspencer.com",
-    "wiki_file": "Marks_and_Spencer_logo.svg",
-    "color": "#18181b",
-    "slug": "marks-spencer",
-    "abbr": "M&",
+    "color": "#18181b"
   },
   {
     "name": "McDonald's",
     "program": "MyM Rewards",
     "domain": "mcdonalds.cz",
-    "wiki_file": "McDonald's_Golden_Arches.svg",
-    "color": "#c05621",
-    "slug": "mcdonald-s",
-    "abbr": "MC",
+    "color": "#d97706"
   },
   {
     "name": "Megapixel",
     "program": "Megapixel",
     "domain": "megapixel.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "megapixel",
-    "abbr": "ME",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "MOL",
     "program": "MOL Move",
     "domain": "molcesko.cz",
-    "wiki_file": "MOL_logo.svg",
-    "color": "#c53030",
-    "slug": "mol",
-    "abbr": "MO",
+    "color": "#15803d"
   },
   {
     "name": "Mountfield",
     "program": "Věrnostní program",
     "domain": "mountfield.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "mountfield",
-    "abbr": "MO",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Möbelix",
     "program": "Karta výhod",
     "domain": "moebelix.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "möbelix",
-    "abbr": "MÖ",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "New Yorker",
     "program": "More",
     "domain": "newyorker.de",
-    "wiki_file": "New_Yorker_logo.svg",
-    "color": "#18181b",
-    "slug": "new-yorker",
-    "abbr": "NY",
+    "color": "#18181b"
   },
   {
     "name": "Notino",
     "program": "MyNotino Club",
     "domain": "notino.cz",
-    "wiki_file": "",
-    "color": "#334155",
-    "slug": "notino",
-    "abbr": "NO",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "OBI",
     "program": "heyOBI",
     "domain": "obi.cz",
-    "wiki_file": "OBI_logo.svg",
-    "color": "#c05621",
-    "slug": "obi",
-    "abbr": "OB",
+    "color": "#d97706"
   },
   {
     "name": "OMV",
     "program": "OMV MyStation",
     "domain": "omv.cz",
-    "wiki_file": "OMV_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "omv",
-    "abbr": "OM",
+    "color": "#1d4ed8"
   },
   {
     "name": "Orion domácí potřeby",
     "program": "Orion Klub",
     "domain": "oriondomacipotreby.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "orion-domaci-potreby",
-    "abbr": "OD",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Orlen Benzina",
     "program": "Tankarta",
     "domain": "orlen.cz",
-    "wiki_file": "Orlen_logo.svg",
-    "color": "#c53030",
-    "slug": "orlen-benzina",
-    "abbr": "OB",
+    "color": "#c8102e"
   },
   {
     "name": "Orsay",
     "program": "Orsay Club",
     "domain": "orsay.cz",
-    "wiki_file": "",
-    "color": "#334155",
-    "slug": "orsay",
-    "abbr": "OR",
-    "wiki_url": ""
+    "color": "#6d28d9"
   },
   {
     "name": "Penny Market",
     "program": "Moje Penny",
     "domain": "penny.cz",
-    "wiki_file": "Penny_Market_logo_2014.png",
-    "color": "#c8102e",
-    "slug": "penny-market",
-    "abbr": "PM",
+    "color": "#c8102e"
   },
   {
     "name": "Pepco",
     "program": "Pepco",
     "domain": "pepco.cz",
-    "wiki_file": "Pepco_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "pepco",
-    "abbr": "PE",
+    "color": "#1d4ed8"
   },
   {
     "name": "Pet Center",
     "program": "Věrnostní klub",
     "domain": "petcenter.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "pet-center",
-    "abbr": "PC",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Pilulka",
     "program": "Pilulka Klub",
     "domain": "pilulka.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "pilulka",
-    "abbr": "PI",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Planeo",
     "program": "Planeo+",
     "domain": "planeo.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "planeo",
-    "abbr": "PL",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Pompo",
     "program": "Pompo VIP klub",
     "domain": "pompo.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "pompo",
-    "abbr": "PO",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "RegioJet",
     "program": "Kreditová jízdenka",
     "domain": "regiojet.cz",
-    "wiki_file": "",
-    "color": "#c05621",
-    "slug": "regiojet",
-    "abbr": "RE",
-    "wiki_url": ""
+    "color": "#d97706"
   },
   {
     "name": "Reserved",
     "program": "Reserved",
     "domain": "reserved.com",
-    "wiki_file": "",
-    "color": "#18181b",
-    "slug": "reserved",
-    "abbr": "RE",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "Rohlík.cz",
     "program": "Xtra / Rohlíček",
     "domain": "rohlik.cz",
-    "wiki_file": "",
-    "color": "#2f855a",
-    "slug": "rohlik-cz",
-    "abbr": "RC",
-    "wiki_url": ""
+    "color": "#15803d"
   },
   {
     "name": "Rossmann",
     "program": "Rossmann Club",
     "domain": "rossmann.cz",
-    "wiki_file": "Rossmann_logo.svg",
-    "color": "#c8102e",
-    "slug": "rossmann",
-    "abbr": "RO",
+    "color": "#c8102e"
   },
   {
     "name": "Sconto Nábytek",
     "program": "Sconto Klub",
     "domain": "sconto.cz",
-    "wiki_file": "Sconto_logo.svg",
-    "color": "#c53030",
-    "slug": "sconto-nabytek",
-    "abbr": "SN",
+    "color": "#c8102e"
   },
   {
     "name": "Sephora",
     "program": "Sephora Unlimited",
     "domain": "sephora.cz",
-    "wiki_file": "Sephora_logo.svg",
-    "color": "#18181b",
-    "slug": "sephora",
-    "abbr": "SE",
+    "color": "#18181b"
   },
   {
     "name": "Shell",
     "program": "Shell ClubSmart",
     "domain": "shell.cz",
-    "wiki_file": "Shell_logo.svg",
-    "color": "#c05621",
-    "slug": "shell",
-    "abbr": "SH",
+    "color": "#d97706"
   },
   {
     "name": "Sinsay",
     "program": "Sinsay Club",
     "domain": "sinsay.com",
-    "wiki_file": "",
-    "color": "#334155",
-    "slug": "sinsay",
-    "abbr": "SI",
-    "wiki_url": ""
+    "color": "#18181b"
   },
   {
     "name": "Smarty.cz",
     "program": "Smarty Club",
     "domain": "smarty.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "smarty-cz",
-    "abbr": "SC",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Sportisimo",
     "program": "Sportisimo Klub",
     "domain": "sportisimo.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "sportisimo",
-    "abbr": "SP",
-    "wiki_url": ""
+    "color": "#1d4ed8"
   },
   {
     "name": "Starbucks",
     "program": "Starbucks Rewards",
     "domain": "starbucks.cz",
-    "wiki_file": "Starbucks_Corporation_Logo_2011.svg",
-    "color": "#2f855a",
-    "slug": "starbucks",
-    "abbr": "ST",
+    "color": "#15803d"
   },
   {
     "name": "Super zoo",
     "program": "Super zoo family",
     "domain": "superzoo.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "super-zoo",
-    "abbr": "SZ",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Takko Fashion",
     "program": "Takko Friends",
     "domain": "takko.com",
-    "wiki_file": "Takko_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "takko-fashion",
-    "abbr": "TF",
+    "color": "#d97706"
   },
   {
     "name": "Tchibo",
     "program": "TchiboCard",
     "domain": "tchibo.cz",
-    "wiki_file": "Tchibo_logo.svg",
-    "color": "#2b6cb0",
-    "slug": "tchibo",
-    "abbr": "TC",
+    "color": "#1d4ed8"
   },
   {
     "name": "Tesco",
     "program": "Clubcard",
     "domain": "itesco.cz",
-    "wiki_file": "Tesco_logo.png",
-    "color": "#00539f",
-    "slug": "tesco",
-    "abbr": "TE",
+    "color": "#1d4ed8"
   },
   {
     "name": "Tescoma",
     "program": "Tescoma Club",
     "domain": "tescoma.cz",
-    "wiki_file": "",
-    "color": "#2b6cb0",
-    "slug": "tescoma",
-    "abbr": "TE",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Teta drogerie",
     "program": "Teta klub",
     "domain": "tetadrogerie.cz",
-    "wiki_file": "",
-    "color": "#c56b54",
-    "slug": "teta-drogerie",
-    "abbr": "TD",
-    "wiki_url": ""
+    "color": "#d97706"
   },
   {
     "name": "XXXLutz",
     "program": "XXXL hit karta",
     "domain": "xxxlutz.cz",
-    "wiki_file": "",
-    "color": "#c53030",
-    "slug": "xxxlutz",
-    "abbr": "XX",
-    "wiki_url": ""
+    "color": "#c8102e"
   },
   {
     "name": "Yves Rocher",
     "program": "Věrnostní program",
     "domain": "yves-rocher.cz",
-    "wiki_file": "Yves_Rocher_logo.svg",
-    "color": "#2f855a",
-    "slug": "yves-rocher",
-    "abbr": "YR",
+    "color": "#15803d"
   },
   {
     "name": "Žabka",
     "program": "Žabka",
     "domain": "izabka.cz",
-    "wiki_file": "Zabka_logo.svg",
-    "color": "#2f855a",
-    "slug": "zabka",
-    "abbr": "ZA",
+    "color": "#15803d"
   }
 ];
 
@@ -858,6 +554,8 @@ let currentCardId = null;
 let codeReader = null;
 let isScanningCamera = false;
 let scanHandled = false;
+let lastCapturedImageDataUrl = null;
+let lastCapturedCameraDataUrl = null;
 
 const cardsGrid = document.getElementById('cardsGrid');
 const recentSection = document.getElementById('recentSection');
@@ -885,16 +583,14 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-function slugify(name) {
-  const map = {
-    'á':'a','č':'c','ď':'d','é':'e','ě':'e','í':'i','ň':'n','ó':'o','ř':'r','š':'s','ť':'t','ú':'u','ů':'u','ý':'y','ž':'z',
-    'Á':'a','Č':'c','Ď':'d','É':'e','Ě':'e','Í':'i','Ň':'n','Ó':'o','Ř':'r','Š':'s','Ť':'t','Ú':'u','Ů':'u','Ý':'y','Ž':'z'
-  };
-  return String(name || '')
-    .replace(/[áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/g, ch => map[ch] || ch)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+function getContrastTextColor(hex) {
+  const clean = (hex || '#1d4ed8').replace('#', '');
+  if (clean.length !== 6) return '#ffffff';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+  return yiq >= 165 ? '#18181b' : '#ffffff';
 }
 
 function findStoreMeta(name) {
@@ -902,29 +598,90 @@ function findStoreMeta(name) {
   if (!lower) return null;
   return CATALOG_STORES.find(s =>
     s.name.toLowerCase() === lower ||
-    s.program.toLowerCase() === lower ||
-    s.name.toLowerCase().includes(lower) ||
-    lower.includes(s.name.toLowerCase())
+    s.program.toLowerCase() === lower
+  ) || CATALOG_STORES.find(s =>
+    lower.length >= 4 && s.name.toLowerCase().startsWith(lower)
   ) || null;
 }
 
-function getUnifiedLogoUrl(name) {
+function getDefaultColor(name) {
   const meta = findStoreMeta(name);
-  const localFallback = meta && meta.slug ? `./logos/${meta.slug}.svg` : (slugify(name) ? `./logos/${slugify(name)}.svg` : './icon.svg');
-  if (navigator.onLine && meta && meta.wiki_url) {
-    return { primary: meta.wiki_url, fallback: localFallback };
+  return meta ? meta.color : '#1d4ed8';
+}
+
+// Hůlková ikonka pouze s názvem (bez loga vedle názvu)
+function renderCapsBadgeHtml(name, color) {
+  const bg = color || getDefaultColor(name);
+  const fg = getContrastTextColor(bg);
+  const label = (name || 'KARTA').trim().toUpperCase();
+  return `<span class="caps-icon-badge" style="--badge-bg:${escapeHtml(bg)}; --badge-fg:${fg};">${escapeHtml(label)}</span>`;
+}
+
+// Extrakce palety dominantních barev ze zdroje (img nebo video) přes canvas
+function extractPaletteFromDrawable(drawable, width, height) {
+  try {
+    const canvas = document.createElement('canvas');
+    const size = 64;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(drawable, 0, 0, width || size, height || size, 0, 0, size, size);
+    const data = ctx.getImageData(0, 0, size, size).data;
+
+    const buckets = {};
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const a = data[i + 3];
+      if (a < 180) continue;
+
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      // Vynecháme čistě bílou a téměř černou
+      if (min > 230 || max < 28) continue;
+
+      const sat = max === 0 ? 0 : (max - min) / max;
+      const qr = Math.min(255, Math.round(r / 24) * 24);
+      const qg = Math.min(255, Math.round(g / 24) * 24);
+      const qb = Math.min(255, Math.round(b / 24) * 24);
+      const key = `${qr},${qg},${qb}`;
+      buckets[key] = (buckets[key] || 0) + (1 + sat * 3.5);
+    }
+
+    const sorted = Object.entries(buckets)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([key]) => {
+        const [rr, gg, bb] = key.split(',').map(Number);
+        const toHex = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+        return `#${toHex(rr)}${toHex(gg)}${toHex(bb)}`;
+      });
+
+    return sorted;
+  } catch (e) {
+    return [];
   }
-  return { primary: localFallback, fallback: './icon.svg' };
 }
 
-function renderUnifiedLogoHtml(name, className = 'brand-logo-frame') {
-  const urls = getUnifiedLogoUrl(name);
-  return `<span class="${className}"><img src="${escapeHtml(urls.primary)}" data-fallback="${escapeHtml(urls.fallback)}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${escapeHtml(name)}" /></span>`;
-}
-
-function getBrandColor(name) {
-  const meta = findStoreMeta(name);
-  return meta ? meta.color : '#2b6cb0';
+function renderSampledPalette(colors) {
+  const row = document.getElementById('sampledPaletteRow');
+  const container = document.getElementById('sampledSwatches');
+  container.innerHTML = '';
+  if (!colors || colors.length === 0) {
+    row.classList.add('hidden');
+    return;
+  }
+  colors.forEach(hex => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sampled-swatch';
+    btn.style.backgroundColor = hex;
+    btn.title = hex.toUpperCase();
+    btn.onclick = () => setSelectedColor(hex);
+    container.appendChild(btn);
+  });
+  row.classList.remove('hidden');
 }
 
 function populateStoreSelect() {
@@ -932,7 +689,7 @@ function populateStoreSelect() {
   CATALOG_STORES.forEach(store => {
     const opt = document.createElement('option');
     opt.value = store.name;
-    opt.textContent = `${store.name} (${store.program})`;
+    opt.textContent = store.name;
     sel.appendChild(opt);
   });
 }
@@ -952,13 +709,14 @@ function renderRecentCircles() {
   recentCircles.innerHTML = '';
 
   items.forEach(card => {
-    const urls = getUnifiedLogoUrl(card.name);
+    const color = card.color || getDefaultColor(card.name);
+    const fg = getContrastTextColor(color);
     const btn = document.createElement('button');
     btn.className = 'recent-circle-item';
-    btn.style.setProperty('--ring-color', getBrandColor(card.name));
+    btn.style.setProperty('--ring-color', color);
     btn.innerHTML = `
       <span class="recent-circle-ring">
-        <img src="${escapeHtml(urls.primary)}" data-fallback="${escapeHtml(urls.fallback)}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${escapeHtml(card.name)}" />
+        <span class="recent-circle-fill" style="background:${escapeHtml(color)}; color:${fg};">${escapeHtml(card.name.toUpperCase())}</span>
       </span>
       <span class="recent-circle-name">${escapeHtml(card.name)}</span>
     `;
@@ -979,6 +737,7 @@ function renderCards(filter = '') {
     entries.push({
       type: 'saved',
       name: card.name,
+      color: card.color || getDefaultColor(card.name),
       cardId: card.id
     });
     addedNames.add(card.name.trim().toLowerCase());
@@ -988,7 +747,8 @@ function renderCards(filter = '') {
     if (!addedNames.has(store.name.trim().toLowerCase())) {
       entries.push({
         type: 'catalog',
-        name: store.name
+        name: store.name,
+        color: store.color
       });
     }
   });
@@ -1008,15 +768,14 @@ function renderCards(filter = '') {
     const btn = document.createElement('button');
     btn.className = 'store-tile';
     btn.innerHTML = `
-      ${renderUnifiedLogoHtml(entry.name)}
-      <span class="store-tile-name">${escapeHtml(entry.name)}</span>
+      ${renderCapsBadgeHtml(entry.name, entry.color)}
       <span class="store-tile-status ${entry.type === 'saved' ? 'has-card' : ''}">${entry.type === 'saved' ? 'Uložená karta' : 'Přidat kartu'}</span>
     `;
 
     if (entry.type === 'saved') {
       btn.onclick = () => openCardView(entry.cardId);
     } else {
-      btn.onclick = () => openFormForStore(entry.name);
+      btn.onclick = () => openFormForStore(entry.name, entry.color);
     }
 
     cardsGrid.appendChild(btn);
@@ -1079,11 +838,8 @@ function openCardView(id) {
   saveRecent(id);
   renderRecentCircles();
 
-  const logoAbove = document.getElementById('viewLogoAboveCode');
-  logoAbove.innerHTML = `
-    ${renderUnifiedLogoHtml(card.name)}
-    <span class="store-heading">${escapeHtml(card.name)}</span>
-  `;
+  const badgeAbove = document.getElementById('viewBadgeAboveCode');
+  badgeAbove.innerHTML = renderCapsBadgeHtml(card.name, card.color || getDefaultColor(card.name));
 
   const codeArea = document.getElementById('codeDisplayArea');
   const numberText = document.getElementById('viewCodeNumber');
@@ -1094,27 +850,128 @@ function openCardView(id) {
   viewModal.classList.remove('hidden');
 }
 
+function setSelectedColor(hex) {
+  const normalized = (hex || '#1d4ed8').toLowerCase();
+  const inputEl = document.getElementById('storeColor');
+  const chipEl = document.getElementById('colorChip');
+  const hexLabel = document.getElementById('colorHexLabel');
+
+  inputEl.value = normalized;
+  if (chipEl) chipEl.style.backgroundColor = normalized;
+  if (hexLabel) hexLabel.textContent = normalized.toUpperCase();
+  updateLivePreview();
+}
+
+document.getElementById('storeColor').addEventListener('input', (e) => {
+  setSelectedColor(e.target.value);
+});
+
+// Naturní kapátko prohlížeče (EyeDropper API)
+document.getElementById('btnEyedropper').addEventListener('click', async () => {
+  if ('EyeDropper' in window) {
+    try {
+      const ed = new EyeDropper();
+      const res = await ed.open();
+      if (res && res.sRGBHex) {
+        setSelectedColor(res.sRGBHex);
+      }
+    } catch (e) {}
+  } else {
+    document.getElementById('storeColor').click();
+  }
+});
+
+// Extrakce barvy přímo z nahraného snímku nebo fotoaparátu
+function extractColorFromCurrentSource() {
+  const videoEl = document.getElementById('cameraVideo');
+  if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+    const colors = extractPaletteFromDrawable(videoEl, videoEl.videoWidth, videoEl.videoHeight);
+    if (colors.length > 0) {
+      setSelectedColor(colors[0]);
+      renderSampledPalette(colors);
+      return true;
+    }
+  }
+
+  const srcData = lastCapturedImageDataUrl || lastCapturedCameraDataUrl;
+  if (srcData) {
+    const tmpImg = new Image();
+    tmpImg.onload = () => {
+      const colors = extractPaletteFromDrawable(tmpImg, tmpImg.width, tmpImg.height);
+      if (colors.length > 0) {
+        setSelectedColor(colors[0]);
+        renderSampledPalette(colors);
+      }
+    };
+    tmpImg.src = srcData;
+    return true;
+  }
+
+  return false;
+}
+
+document.getElementById('btnExtractFromSource').addEventListener('click', () => {
+  const ok = extractColorFromCurrentSource();
+  if (!ok) {
+    alert('Nejprve nahrajte snímek karty nebo zapněte fotoaparát.');
+  }
+});
+
+// Tlačítko v kroku 1 pro pořízení barvy přímo z karty v kameře a přechod na nastavení barvy
+document.getElementById('btnPickColorFromCamera').addEventListener('click', () => {
+  const videoEl = document.getElementById('cameraVideo');
+  if (!videoEl || videoEl.readyState < 2 || videoEl.videoWidth === 0) {
+    alert('Fotoaparát zatím nemá aktivní obraz.');
+    return;
+  }
+  const canvas = document.getElementById('cameraCaptureCanvas');
+  canvas.width = videoEl.videoWidth;
+  canvas.height = videoEl.videoHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+  lastCapturedCameraDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+  const colors = extractPaletteFromDrawable(canvas, canvas.width, canvas.height);
+  stopCamera();
+  stepCamera.classList.add('hidden');
+  cardForm.classList.remove('hidden');
+
+  if (colors.length > 0) {
+    setSelectedColor(colors[0]);
+    renderSampledPalette(colors);
+  }
+  const banner = document.getElementById('autoFillBanner');
+  banner.className = 'scan-status success';
+  banner.textContent = 'Barva byla pořízena z karty ve fotoaparátu.';
+  banner.classList.remove('hidden');
+  updateLivePreview();
+});
+
 function updateLivePreview() {
   const name = document.getElementById('storeName').value.trim();
+  const color = document.getElementById('storeColor').value;
   const value = document.getElementById('codeValueInput').value.trim();
   const format = document.querySelector('input[name="codeFormat"]:checked').value;
   const previewBox = document.getElementById('liveCodePreviewBox');
-  const logoAbove = document.getElementById('liveLogoAboveCode');
+  const badgeAbove = document.getElementById('liveBadgeAboveCode');
   const renderArea = document.getElementById('liveCodeRender');
   const numArea = document.getElementById('liveCodeNumber');
 
-  if (!value) {
+  if (!value && !name) {
     previewBox.classList.add('hidden');
     return;
   }
 
   previewBox.classList.remove('hidden');
-  logoAbove.innerHTML = `
-    ${renderUnifiedLogoHtml(name)}
-    <span class="store-heading">${escapeHtml(name || 'Karta')}</span>
-  `;
-  renderCleanCode(renderArea, format, value, 160);
-  numArea.textContent = value;
+  badgeAbove.innerHTML = renderCapsBadgeHtml(name || 'KARTA', color);
+
+  if (value) {
+    renderCleanCode(renderArea, format, value, 160);
+    numArea.textContent = value;
+  } else {
+    renderArea.innerHTML = '';
+    numArea.textContent = '';
+  }
 }
 
 document.getElementById('storeName').addEventListener('input', updateLivePreview);
@@ -1143,7 +1000,7 @@ function checkIs2DFormat(fmt) {
   return [11, 0, 5, 10].includes(Number(fmt));
 }
 
-function applyScannedCode(decodedText, is2D, fileName = '') {
+function applyScannedCode(decodedText, is2D, fileName = '', extractedColors = []) {
   if (scanHandled) return;
   scanHandled = true;
   stopCamera();
@@ -1162,8 +1019,13 @@ function applyScannedCode(decodedText, is2D, fileName = '') {
   if (detected) {
     storeInput.value = detected;
     selectEl.value = detected;
-  } else if (!storeInput.value.trim()) {
-    storeInput.value = '';
+  }
+
+  if (extractedColors && extractedColors.length > 0) {
+    setSelectedColor(extractedColors[0]);
+    renderSampledPalette(extractedColors);
+  } else if (detected) {
+    setSelectedColor(getDefaultColor(detected));
   }
 
   stepCamera.classList.add('hidden');
@@ -1192,7 +1054,7 @@ async function startCamera() {
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     statusEl.className = 'scan-status warning';
-    statusEl.textContent = 'Fotoaparát není dostupný. Vyberte fotku nebo vyplňte kartu ručně.';
+    statusEl.textContent = 'Fotoaparát není dostupný. Vyberte snímek nebo vyplňte kartu ručně.';
     return;
   }
 
@@ -1222,7 +1084,8 @@ async function startCamera() {
             try {
               const codes = await detector.detect(videoEl);
               if (codes && codes.length > 0 && codes[0].rawValue) {
-                applyScannedCode(codes[0].rawValue, checkIs2DFormat(codes[0].format));
+                const camColors = extractPaletteFromDrawable(videoEl, videoEl.videoWidth, videoEl.videoHeight);
+                applyScannedCode(codes[0].rawValue, checkIs2DFormat(codes[0].format), '', camColors);
                 return;
               }
             } catch (e) {}
@@ -1238,13 +1101,14 @@ async function startCamera() {
       codeReader.decodeFromStream(stream, videoEl, (result) => {
         if (!isScanningCamera || scanHandled) return;
         if (result && result.getText()) {
-          applyScannedCode(result.getText(), checkIs2DFormat(result.getBarcodeFormat()));
+          const camColors = extractPaletteFromDrawable(videoEl, videoEl.videoWidth, videoEl.videoHeight);
+          applyScannedCode(result.getText(), checkIs2DFormat(result.getBarcodeFormat()), '', camColors);
         }
       }).catch(() => {});
     }
   } catch (err) {
     statusEl.className = 'scan-status warning';
-    statusEl.textContent = 'Fotoaparát se nepodařilo spustit. Vyberte fotku nebo vyplňte kartu ručně.';
+    statusEl.textContent = 'Fotoaparát se nepodařilo spustit. Vyberte snímek nebo vyplňte kartu ručně.';
   }
 }
 
@@ -1267,59 +1131,67 @@ function stopCamera() {
 function decodeUploadedImage(file) {
   const statusEl = document.getElementById('cameraStatus');
   statusEl.className = 'scan-status loading';
-  statusEl.textContent = 'Čtu kód z obrázku...';
+  statusEl.textContent = 'Čtu kód a barvy ze snímku...';
 
-  const imgUrl = URL.createObjectURL(file);
-  const img = new Image();
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    lastCapturedImageDataUrl = ev.target.result;
+    const img = new Image();
 
-  img.onload = async () => {
-    try {
-      let decodedText = '';
-      let is2D = false;
+    img.onload = async () => {
+      const extractedColors = extractPaletteFromDrawable(img, img.width, img.height);
 
-      if ('BarcodeDetector' in window) {
-        try {
-          const detector = new BarcodeDetector();
-          const barcodes = await detector.detect(img);
-          if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
-            decodedText = barcodes[0].rawValue;
-            is2D = checkIs2DFormat(barcodes[0].format);
+      try {
+        let decodedText = '';
+        let is2D = false;
+
+        if ('BarcodeDetector' in window) {
+          try {
+            const detector = new BarcodeDetector();
+            const barcodes = await detector.detect(img);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              decodedText = barcodes[0].rawValue;
+              is2D = checkIs2DFormat(barcodes[0].format);
+            }
+          } catch (e) {}
+        }
+
+        if (!decodedText && typeof ZXing !== 'undefined' && ZXing.BrowserMultiFormatReader) {
+          try {
+            const imgReader = new ZXing.BrowserMultiFormatReader();
+            const result = await imgReader.decodeFromImageElement(img);
+            if (result && result.getText()) {
+              decodedText = result.getText();
+              is2D = checkIs2DFormat(result.getBarcodeFormat());
+            }
+          } catch (e) {}
+        }
+
+        if (decodedText) {
+          applyScannedCode(decodedText, is2D, file.name, extractedColors);
+        } else {
+          stopCamera();
+          stepCamera.classList.add('hidden');
+          cardForm.classList.remove('hidden');
+          if (extractedColors.length > 0) {
+            setSelectedColor(extractedColors[0]);
+            renderSampledPalette(extractedColors);
           }
-        } catch (e) {}
+          const banner = document.getElementById('autoFillBanner');
+          banner.className = 'scan-status warning';
+          banner.textContent = 'Barvy byly načteny ze snímku. Doplňte název obchodu a kód karty.';
+          banner.classList.remove('hidden');
+          updateLivePreview();
+        }
+      } catch (err) {
+        statusEl.className = 'scan-status warning';
+        statusEl.textContent = 'Snímek se nepodařilo přečíst. Můžete přejít na ruční vyplnění.';
       }
+    };
 
-      if (!decodedText && typeof ZXing !== 'undefined' && ZXing.BrowserMultiFormatReader) {
-        try {
-          const imgReader = new ZXing.BrowserMultiFormatReader();
-          const result = await imgReader.decodeFromImageElement(img);
-          if (result && result.getText()) {
-            decodedText = result.getText();
-            is2D = checkIs2DFormat(result.getBarcodeFormat());
-          }
-        } catch (e) {}
-      }
-
-      URL.revokeObjectURL(imgUrl);
-
-      if (decodedText) {
-        applyScannedCode(decodedText, is2D, file.name);
-      } else {
-        throw new Error('Not found');
-      }
-    } catch (err) {
-      URL.revokeObjectURL(imgUrl);
-      statusEl.className = 'scan-status warning';
-      statusEl.textContent = 'Kód se nepodařilo přečíst. Můžete přejít na ruční vyplnění.';
-    }
+    img.src = lastCapturedImageDataUrl;
   };
-
-  img.onerror = () => {
-    URL.revokeObjectURL(imgUrl);
-    statusEl.className = 'scan-status warning';
-    statusEl.textContent = 'Obrázek nelze načíst. Můžete přejít na ruční vyplnění.';
-  };
-
-  img.src = imgUrl;
+  reader.readAsDataURL(file);
 }
 
 document.getElementById('codeImageInput').addEventListener('change', (e) => {
@@ -1336,6 +1208,7 @@ document.getElementById('btnSwitchToManual').addEventListener('click', () => {
   banner.className = 'scan-status warning';
   banner.textContent = 'Ruční vyplnění karty.';
   banner.classList.remove('hidden');
+  updateLivePreview();
 });
 
 document.getElementById('btnBackToCamera').addEventListener('click', () => {
@@ -1344,16 +1217,18 @@ document.getElementById('btnBackToCamera').addEventListener('click', () => {
   startCamera();
 });
 
-function openForm(cardToEdit = null, prefillStoreName = '') {
+function openForm(cardToEdit = null, prefillStoreName = '', prefillColor = '') {
   cardForm.reset();
   document.getElementById('autoFillBanner').classList.add('hidden');
   document.getElementById('liveCodePreviewBox').classList.add('hidden');
+  document.getElementById('sampledPaletteRow').classList.add('hidden');
 
   if (cardToEdit) {
     document.getElementById('formTitle').textContent = 'Upravit kartu';
     document.getElementById('cardId').value = cardToEdit.id;
     document.getElementById('storeName').value = cardToEdit.name;
     document.getElementById('presetStore').value = cardToEdit.name;
+    setSelectedColor(cardToEdit.color || getDefaultColor(cardToEdit.name));
     document.getElementById('codeValueInput').value = cardToEdit.value || '';
     const fmtRadio = document.querySelector(`input[name="codeFormat"][value="${cardToEdit.format || 'barcode'}"]`);
     if (fmtRadio) fmtRadio.checked = true;
@@ -1370,6 +1245,9 @@ function openForm(cardToEdit = null, prefillStoreName = '') {
     if (prefillStoreName) {
       document.getElementById('storeName').value = prefillStoreName;
       document.getElementById('presetStore').value = prefillStoreName;
+      setSelectedColor(prefillColor || getDefaultColor(prefillStoreName));
+    } else {
+      setSelectedColor('#1d4ed8');
     }
     document.getElementById('btnDeleteCard').classList.add('hidden');
 
@@ -1380,13 +1258,14 @@ function openForm(cardToEdit = null, prefillStoreName = '') {
   }
 }
 
-function openFormForStore(storeName) {
-  openForm(null, storeName);
+function openFormForStore(storeName, color) {
+  openForm(null, storeName, color);
 }
 
 document.getElementById('presetStore').addEventListener('change', (e) => {
   if (!e.target.value) return;
   document.getElementById('storeName').value = e.target.value;
+  setSelectedColor(getDefaultColor(e.target.value));
   updateLivePreview();
 });
 
@@ -1394,6 +1273,7 @@ cardForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const id = document.getElementById('cardId').value;
   const name = document.getElementById('storeName').value.trim();
+  const color = document.getElementById('storeColor').value;
   const format = document.querySelector('input[name="codeFormat"]:checked').value;
   const value = document.getElementById('codeValueInput').value.trim();
 
@@ -1405,6 +1285,7 @@ cardForm.addEventListener('submit', (e) => {
   const cardObj = {
     id: id || 'card-' + Date.now(),
     name,
+    color,
     format,
     value
   };
