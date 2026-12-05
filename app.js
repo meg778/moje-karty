@@ -1,5 +1,5 @@
-const STORAGE_KEY = 'moje_vernostni_karty_v6';
-const RECENT_KEY = 'moje_vernostni_karty_recent_v3';
+const STORAGE_KEY = 'moje_vernostni_karty_v5';
+const RECENT_KEY = 'moje_vernostni_karty_recent_v2';
 
 const CATALOG_STORES = [
   {
@@ -16,11 +16,11 @@ const CATALOG_STORES = [
     "name": "Albert",
     "program": "Můj Albert",
     "domain": "albert.cz",
-    "wiki_file": "Albert-Logo.svg",
+    "wiki_file": "Albert_Logo.png",
     "color": "#0082c8",
     "slug": "albert",
     "abbr": "AL",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert-Logo.svg"
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Logo.png"
   },
   {
     "name": "Alza.cz",
@@ -626,11 +626,11 @@ const CATALOG_STORES = [
     "name": "Penny Market",
     "program": "Moje Penny",
     "domain": "penny.cz",
-    "wiki_file": "Pennylogo.svg",
+    "wiki_file": "Penny_Market_logo_2014.png",
     "color": "#c8102e",
     "slug": "penny-market",
     "abbr": "PM",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pennylogo.svg"
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Penny_Market_logo_2014.png"
   },
   {
     "name": "Pepco",
@@ -716,11 +716,11 @@ const CATALOG_STORES = [
     "name": "Rossmann",
     "program": "Rossmann Club",
     "domain": "rossmann.cz",
-    "wiki_file": "Rossmann_Logo.svg",
+    "wiki_file": "Rossmann_logo.svg",
     "color": "#c8102e",
     "slug": "rossmann",
     "abbr": "RO",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rossmann_Logo.svg"
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rossmann_logo.svg"
   },
   {
     "name": "Sconto Nábytek",
@@ -746,11 +746,11 @@ const CATALOG_STORES = [
     "name": "Shell",
     "program": "Shell ClubSmart",
     "domain": "shell.cz",
-    "wiki_file": "Shell_wordmark_2019.svg",
+    "wiki_file": "Shell_logo.svg",
     "color": "#c05621",
     "slug": "shell",
     "abbr": "SH",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shell_wordmark_2019.svg"
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shell_logo.svg"
   },
   {
     "name": "Sinsay",
@@ -826,11 +826,11 @@ const CATALOG_STORES = [
     "name": "Tesco",
     "program": "Clubcard",
     "domain": "itesco.cz",
-    "wiki_file": "Tesco_2026_logo.svg",
+    "wiki_file": "Tesco_logo.png",
     "color": "#00539f",
     "slug": "tesco",
     "abbr": "TE",
-    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesco_2026_logo.svg"
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesco_logo.png"
   },
   {
     "name": "Tescoma",
@@ -956,7 +956,6 @@ function findStoreMeta(name) {
   ) || null;
 }
 
-// Vrací URL loga z Wikimedia Commons (když je online) se sjednoceným lokálním fallbackem
 function getUnifiedLogoUrl(name) {
   const meta = findStoreMeta(name);
   const localFallback = meta && meta.slug ? `./logos/${meta.slug}.svg` : (slugify(name) ? `./logos/${slugify(name)}.svg` : './icon.svg');
