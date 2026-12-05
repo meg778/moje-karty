@@ -1,711 +1,886 @@
-const STORAGE_KEY = 'moje_vernostni_karty_v4';
-const RECENT_KEY = 'moje_vernostni_karty_recent_v1';
+const STORAGE_KEY = 'moje_vernostni_karty_v6';
+const RECENT_KEY = 'moje_vernostni_karty_recent_v3';
 
-// Seznam obchodů seřazený podle abecedy
 const CATALOG_STORES = [
   {
     "name": "A3 Sport",
     "program": "A3 Sport",
     "domain": "a3sport.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "a3-sport",
-    "color": "#2b6cb0"
+    "abbr": "AS",
+    "wiki_url": ""
   },
   {
     "name": "Albert",
     "program": "Můj Albert",
     "domain": "albert.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Albert-Logo.svg",
+    "color": "#0082c8",
     "slug": "albert",
-    "color": "#2f855a"
+    "abbr": "AL",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert-Logo.svg"
   },
   {
     "name": "Alza.cz",
     "program": "AlzaPlus+",
     "domain": "alza.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "Alza.cz_logo.svg",
+    "color": "#2b6cb0",
     "slug": "alza-cz",
-    "color": "#c53030"
+    "abbr": "AC",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alza.cz_logo.svg"
   },
   {
     "name": "Asko Nábytek",
     "program": "Asko Klub",
     "domain": "asko-nabytek.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "asko-nabytek",
-    "color": "#b7791f"
+    "abbr": "AN",
+    "wiki_url": ""
   },
   {
     "name": "Bageterie Boulevard",
     "program": "BB Klub",
     "domain": "bb.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "bageterie-boulevard",
-    "color": "#6b46c1"
+    "abbr": "BB",
+    "wiki_url": ""
   },
   {
     "name": "Bambule",
     "program": "Klub Království hraček",
     "domain": "bambule.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "bambule",
-    "color": "#2c7a7b"
+    "abbr": "BA",
+    "wiki_url": ""
   },
   {
     "name": "Baťa",
     "program": "Baťa klub",
     "domain": "bata.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Bata_logo.svg",
+    "color": "#c53030",
     "slug": "bata",
-    "color": "#4a5568"
+    "abbr": "BA",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bata_logo.svg"
   },
   {
     "name": "Bauhaus",
     "program": "Plus Card",
     "domain": "bauhaus.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "Bauhaus_logo.svg",
+    "color": "#c53030",
     "slug": "bauhaus",
-    "color": "#2b6cb0"
+    "abbr": "BA",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bauhaus_logo.svg"
   },
   {
     "name": "Benu lékárna",
     "program": "Benu Plus",
     "domain": "benu.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "BENU_Logo.svg",
+    "color": "#2f855a",
     "slug": "benu-lekarna",
-    "color": "#2f855a"
+    "abbr": "BL",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BENU_Logo.svg"
   },
   {
     "name": "Billa",
     "program": "Billa Klub",
     "domain": "billa.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Billa_logo.svg",
+    "color": "#c8102e",
     "slug": "billa",
-    "color": "#c53030"
+    "abbr": "BI",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Billa_logo.svg"
   },
   {
     "name": "Burger King",
     "program": "MyBurgerKing",
     "domain": "burgerking.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Burger_King_2020.svg",
+    "color": "#c05621",
     "slug": "burger-king",
-    "color": "#b7791f"
+    "abbr": "BK",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Burger_King_2020.svg"
   },
   {
     "name": "C&A",
     "program": "C&A for you",
     "domain": "c-and-a.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "C&A_logo.svg",
+    "color": "#2b6cb0",
     "slug": "c-a",
-    "color": "#6b46c1"
+    "abbr": "C&",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/C&A_logo.svg"
   },
   {
     "name": "CCC",
     "program": "Klub CCC",
     "domain": "ccc.eu",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#18181b",
     "slug": "ccc",
-    "color": "#2c7a7b"
+    "abbr": "CC",
+    "wiki_url": ""
   },
   {
     "name": "České dráhy",
     "program": "ČD Body / In Karta",
     "domain": "cd.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "Ceske_drahy_logo.svg",
+    "color": "#2f855a",
     "slug": "ceske-drahy",
-    "color": "#4a5568"
+    "abbr": "CD",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceske_drahy_logo.svg"
   },
   {
     "name": "Cinema City",
     "program": "Cinema City Club",
     "domain": "cinemacity.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "cinema-city",
-    "color": "#2b6cb0"
+    "abbr": "CC",
+    "wiki_url": ""
   },
   {
     "name": "CineStar",
     "program": "CineStar Club",
     "domain": "cinestar.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "cinestar",
-    "color": "#2f855a"
+    "abbr": "CI",
+    "wiki_url": ""
   },
   {
     "name": "COOP",
     "program": "COOP Klub",
     "domain": "coop.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Coop_logo.svg",
+    "color": "#2b6cb0",
     "slug": "coop",
-    "color": "#c53030"
+    "abbr": "CO",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coop_logo.svg"
   },
   {
     "name": "Costa Coffee",
     "program": "Costa Coffee Club",
     "domain": "costa-coffee.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Costa_Coffee_logo.svg",
+    "color": "#6b2d3e",
     "slug": "costa-coffee",
-    "color": "#b7791f"
+    "abbr": "CC",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Costa_Coffee_logo.svg"
   },
   {
     "name": "CrossCafe",
     "program": "CrossCard",
     "domain": "crosscafe.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "crosscafe",
-    "color": "#6b46c1"
+    "abbr": "CR",
+    "wiki_url": ""
   },
   {
     "name": "Datart",
     "program": "VIP program",
     "domain": "datart.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "datart",
-    "color": "#2c7a7b"
+    "abbr": "DA",
+    "wiki_url": ""
   },
   {
     "name": "Decathlon",
     "program": "Decathlon členství",
     "domain": "decathlon.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Decathlon_Logo.svg",
+    "color": "#0082c3",
     "slug": "decathlon",
-    "color": "#4a5568"
+    "abbr": "DE",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Decathlon_Logo.svg"
   },
   {
     "name": "Deichmann",
     "program": "Deichmann Plus",
     "domain": "deichmann.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Deichmann_Logo.svg",
+    "color": "#c53030",
     "slug": "deichmann",
-    "color": "#2b6cb0"
+    "abbr": "DE",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deichmann_Logo.svg"
   },
   {
     "name": "dm drogerie markt",
     "program": "active beauty",
     "domain": "dm.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Dm-drogerie-Logo.svg",
+    "color": "#003d99",
     "slug": "dm-drogerie-markt",
-    "color": "#2f855a"
+    "abbr": "DD",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dm-drogerie-Logo.svg"
   },
   {
     "name": "Douglas",
     "program": "Douglas Beauty Card",
     "domain": "douglas.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Douglas_Logo.svg",
+    "color": "#2c7a7b",
     "slug": "douglas",
-    "color": "#c53030"
+    "abbr": "DO",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas_Logo.svg"
   },
   {
     "name": "Dr. Max",
     "program": "Karta výhod",
     "domain": "drmax.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Dr.Max_logo.svg",
+    "color": "#2f855a",
     "slug": "dr-max",
-    "color": "#b7791f"
+    "abbr": "DM",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dr.Max_logo.svg"
   },
   {
     "name": "Dráčik",
     "program": "Pohádková karta",
     "domain": "dracik.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "dracik",
-    "color": "#6b46c1"
+    "abbr": "DR",
+    "wiki_url": ""
   },
   {
     "name": "EuroOil",
     "program": "Srdcovka",
     "domain": "ceproas.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "eurooil",
-    "color": "#2c7a7b"
+    "abbr": "EU",
+    "wiki_url": ""
   },
   {
     "name": "Fokus Optik",
     "program": "Fokus Klub",
     "domain": "fokusoptik.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "fokus-optik",
-    "color": "#4a5568"
+    "abbr": "FO",
+    "wiki_url": ""
   },
   {
     "name": "Globus",
     "program": "Globus Bonus",
     "domain": "globus.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Globus_logo.svg",
+    "color": "#2f855a",
     "slug": "globus",
-    "color": "#2b6cb0"
+    "abbr": "GL",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Globus_logo.svg"
   },
   {
     "name": "GrandOptical",
     "program": "GrandOptical",
     "domain": "grandoptical.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "grandoptical",
-    "color": "#2f855a"
+    "abbr": "GR",
+    "wiki_url": ""
   },
   {
     "name": "H&M",
     "program": "H&M Member",
     "domain": "hm.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "H&M-Logo.svg",
+    "color": "#c53030",
     "slug": "h-m",
-    "color": "#c53030"
+    "abbr": "H&",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/H&M-Logo.svg"
   },
   {
     "name": "Hecht",
     "program": "Hecht",
     "domain": "hecht.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#c05621",
     "slug": "hecht",
-    "color": "#b7791f"
+    "abbr": "HE",
+    "wiki_url": ""
   },
   {
     "name": "Hornbach",
     "program": "Projektová karta",
     "domain": "hornbach.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "Hornbach_logo.svg",
+    "color": "#c05621",
     "slug": "hornbach",
-    "color": "#6b46c1"
+    "abbr": "HO",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hornbach_logo.svg"
   },
   {
     "name": "Humanic",
     "program": "Humanic Club",
     "domain": "humanic.net",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#334155",
     "slug": "humanic",
-    "color": "#2c7a7b"
+    "abbr": "HU",
+    "wiki_url": ""
   },
   {
     "name": "IKEA",
     "program": "IKEA Family",
     "domain": "ikea.com",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "Ikea_logo.svg",
+    "color": "#0058a3",
     "slug": "ikea",
-    "color": "#4a5568"
+    "abbr": "IK",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikea_logo.svg"
   },
   {
     "name": "Intersport",
     "program": "Intersport Klub",
     "domain": "intersport.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Intersport_logo.svg",
+    "color": "#2b6cb0",
     "slug": "intersport",
-    "color": "#2b6cb0"
+    "abbr": "IN",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Intersport_logo.svg"
   },
   {
     "name": "iStores",
     "program": "iStores",
     "domain": "istores.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#334155",
     "slug": "istores",
-    "color": "#2f855a"
+    "abbr": "IS",
+    "wiki_url": ""
   },
   {
     "name": "JYSK",
     "program": "JYSK",
     "domain": "jysk.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "JYSK_logo.svg",
+    "color": "#2b6cb0",
     "slug": "jysk",
-    "color": "#c53030"
+    "abbr": "JY",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/JYSK_logo.svg"
   },
   {
     "name": "Kanzelsberger",
     "program": "Kanzelsberger Klub",
     "domain": "kanzelsberger.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "kanzelsberger",
-    "color": "#b7791f"
+    "abbr": "KA",
+    "wiki_url": ""
   },
   {
     "name": "Kaufland",
     "program": "Kaufland Card",
     "domain": "kaufland.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Kaufland_Logo.svg",
+    "color": "#c8102e",
     "slug": "kaufland",
-    "color": "#6b46c1"
+    "abbr": "KA",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaufland_Logo.svg"
   },
   {
     "name": "KFC",
     "program": "KFC",
     "domain": "kfc.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "KFC_logo.svg",
+    "color": "#c53030",
     "slug": "kfc",
-    "color": "#2c7a7b"
+    "abbr": "KF",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/KFC_logo.svg"
   },
   {
     "name": "KiK",
     "program": "myKiK",
     "domain": "kik.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "KiK_logo.svg",
+    "color": "#334155",
     "slug": "kik",
-    "color": "#4a5568"
+    "abbr": "KI",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/KiK_logo.svg"
   },
   {
     "name": "Knihy Dobrovský",
     "program": "Klub Knihy Dobrovský",
     "domain": "knihydobrovsky.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "knihy-dobrovsky",
-    "color": "#2b6cb0"
+    "abbr": "KD",
+    "wiki_url": ""
   },
   {
     "name": "Košík.cz",
     "program": "Plná péče",
     "domain": "kosik.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "kosik-cz",
-    "color": "#2f855a"
+    "abbr": "KC",
+    "wiki_url": ""
   },
   {
     "name": "Lidl",
     "program": "Lidl Plus",
     "domain": "lidl.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Lidl-Logo.svg",
+    "color": "#0050aa",
     "slug": "lidl",
-    "color": "#c53030"
+    "abbr": "LI",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lidl-Logo.svg"
   },
   {
     "name": "Lindex",
     "program": "More at Lindex",
     "domain": "lindex.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Lindex_logo.svg",
+    "color": "#c53030",
     "slug": "lindex",
-    "color": "#b7791f"
+    "abbr": "LI",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lindex_logo.svg"
   },
   {
     "name": "Luxor",
     "program": "Knižní klub",
     "domain": "luxor.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "luxor",
-    "color": "#6b46c1"
+    "abbr": "LU",
+    "wiki_url": ""
   },
   {
     "name": "Makro",
     "program": "Makro karta",
     "domain": "makro.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Metro_AG_Logo.svg",
+    "color": "#1e3a8a",
     "slug": "makro",
-    "color": "#2c7a7b"
+    "abbr": "MA",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_AG_Logo.svg"
   },
   {
     "name": "Manufaktura",
     "program": "Věrnostní program",
     "domain": "manufaktura.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "",
+    "color": "#2c7a7b",
     "slug": "manufaktura",
-    "color": "#4a5568"
+    "abbr": "MA",
+    "wiki_url": ""
   },
   {
     "name": "Marks & Spencer",
     "program": "M&S Club",
     "domain": "marksandspencer.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Marks_and_Spencer_logo.svg",
+    "color": "#18181b",
     "slug": "marks-spencer",
-    "color": "#2b6cb0"
+    "abbr": "M&",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marks_and_Spencer_logo.svg"
   },
   {
     "name": "McDonald's",
     "program": "MyM Rewards",
     "domain": "mcdonalds.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "McDonald's_Golden_Arches.svg",
+    "color": "#c05621",
     "slug": "mcdonald-s",
-    "color": "#2f855a"
+    "abbr": "MC",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/McDonald's_Golden_Arches.svg"
   },
   {
     "name": "Megapixel",
     "program": "Megapixel",
     "domain": "megapixel.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "megapixel",
-    "color": "#c53030"
+    "abbr": "ME",
+    "wiki_url": ""
   },
   {
     "name": "MOL",
     "program": "MOL Move",
     "domain": "molcesko.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "MOL_logo.svg",
+    "color": "#c53030",
     "slug": "mol",
-    "color": "#b7791f"
+    "abbr": "MO",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/MOL_logo.svg"
   },
   {
     "name": "Mountfield",
     "program": "Věrnostní program",
     "domain": "mountfield.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "mountfield",
-    "color": "#6b46c1"
+    "abbr": "MO",
+    "wiki_url": ""
   },
   {
     "name": "Möbelix",
     "program": "Karta výhod",
     "domain": "moebelix.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "möbelix",
-    "color": "#2c7a7b"
+    "abbr": "MÖ",
+    "wiki_url": ""
   },
   {
     "name": "New Yorker",
     "program": "More",
     "domain": "newyorker.de",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "New_Yorker_logo.svg",
+    "color": "#18181b",
     "slug": "new-yorker",
-    "color": "#4a5568"
+    "abbr": "NY",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Yorker_logo.svg"
   },
   {
     "name": "Notino",
     "program": "MyNotino Club",
     "domain": "notino.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "",
+    "color": "#334155",
     "slug": "notino",
-    "color": "#2b6cb0"
+    "abbr": "NO",
+    "wiki_url": ""
   },
   {
     "name": "OBI",
     "program": "heyOBI",
     "domain": "obi.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "OBI_logo.svg",
+    "color": "#c05621",
     "slug": "obi",
-    "color": "#2f855a"
+    "abbr": "OB",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/OBI_logo.svg"
   },
   {
     "name": "OMV",
     "program": "OMV MyStation",
     "domain": "omv.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "OMV_logo.svg",
+    "color": "#2b6cb0",
     "slug": "omv",
-    "color": "#c53030"
+    "abbr": "OM",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/OMV_logo.svg"
   },
   {
     "name": "Orion domácí potřeby",
     "program": "Orion Klub",
     "domain": "oriondomacipotreby.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "orion-domaci-potreby",
-    "color": "#b7791f"
+    "abbr": "OD",
+    "wiki_url": ""
   },
   {
     "name": "Orlen Benzina",
     "program": "Tankarta",
     "domain": "orlen.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Orlen_logo.svg",
+    "color": "#c53030",
     "slug": "orlen-benzina",
-    "color": "#6b46c1"
+    "abbr": "OB",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Orlen_logo.svg"
   },
   {
     "name": "Orsay",
     "program": "Orsay Club",
     "domain": "orsay.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#334155",
     "slug": "orsay",
-    "color": "#2c7a7b"
+    "abbr": "OR",
+    "wiki_url": ""
   },
   {
     "name": "Penny Market",
     "program": "Moje Penny",
     "domain": "penny.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Pennylogo.svg",
+    "color": "#c8102e",
     "slug": "penny-market",
-    "color": "#4a5568"
+    "abbr": "PM",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pennylogo.svg"
   },
   {
     "name": "Pepco",
     "program": "Pepco",
     "domain": "pepco.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Pepco_logo.svg",
+    "color": "#2b6cb0",
     "slug": "pepco",
-    "color": "#2b6cb0"
+    "abbr": "PE",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pepco_logo.svg"
   },
   {
     "name": "Pet Center",
     "program": "Věrnostní klub",
     "domain": "petcenter.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "pet-center",
-    "color": "#2f855a"
+    "abbr": "PC",
+    "wiki_url": ""
   },
   {
     "name": "Pilulka",
     "program": "Pilulka Klub",
     "domain": "pilulka.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "pilulka",
-    "color": "#c53030"
+    "abbr": "PI",
+    "wiki_url": ""
   },
   {
     "name": "Planeo",
     "program": "Planeo+",
     "domain": "planeo.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "planeo",
-    "color": "#b7791f"
+    "abbr": "PL",
+    "wiki_url": ""
   },
   {
     "name": "Pompo",
     "program": "Pompo VIP klub",
     "domain": "pompo.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "pompo",
-    "color": "#6b46c1"
+    "abbr": "PO",
+    "wiki_url": ""
   },
   {
     "name": "RegioJet",
     "program": "Kreditová jízdenka",
     "domain": "regiojet.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#c05621",
     "slug": "regiojet",
-    "color": "#2c7a7b"
+    "abbr": "RE",
+    "wiki_url": ""
   },
   {
     "name": "Reserved",
     "program": "Reserved",
     "domain": "reserved.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#18181b",
     "slug": "reserved",
-    "color": "#4a5568"
+    "abbr": "RE",
+    "wiki_url": ""
   },
   {
     "name": "Rohlík.cz",
     "program": "Xtra / Rohlíček",
     "domain": "rohlik.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "",
+    "color": "#2f855a",
     "slug": "rohlik-cz",
-    "color": "#2b6cb0"
+    "abbr": "RC",
+    "wiki_url": ""
   },
   {
     "name": "Rossmann",
     "program": "Rossmann Club",
     "domain": "rossmann.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Rossmann_Logo.svg",
+    "color": "#c8102e",
     "slug": "rossmann",
-    "color": "#2f855a"
+    "abbr": "RO",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rossmann_Logo.svg"
   },
   {
     "name": "Sconto Nábytek",
     "program": "Sconto Klub",
     "domain": "sconto.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "Sconto_logo.svg",
+    "color": "#c53030",
     "slug": "sconto-nabytek",
-    "color": "#c53030"
+    "abbr": "SN",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sconto_logo.svg"
   },
   {
     "name": "Sephora",
     "program": "Sephora Unlimited",
     "domain": "sephora.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Sephora_logo.svg",
+    "color": "#18181b",
     "slug": "sephora",
-    "color": "#b7791f"
+    "abbr": "SE",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sephora_logo.svg"
   },
   {
     "name": "Shell",
     "program": "Shell ClubSmart",
     "domain": "shell.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Shell_wordmark_2019.svg",
+    "color": "#c05621",
     "slug": "shell",
-    "color": "#6b46c1"
+    "abbr": "SH",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shell_wordmark_2019.svg"
   },
   {
     "name": "Sinsay",
     "program": "Sinsay Club",
     "domain": "sinsay.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#334155",
     "slug": "sinsay",
-    "color": "#2c7a7b"
+    "abbr": "SI",
+    "wiki_url": ""
   },
   {
     "name": "Smarty.cz",
     "program": "Smarty Club",
     "domain": "smarty.cz",
-    "category": "elektronika_a_knihy",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "smarty-cz",
-    "color": "#4a5568"
+    "abbr": "SC",
+    "wiki_url": ""
   },
   {
     "name": "Sportisimo",
     "program": "Sportisimo Klub",
     "domain": "sportisimo.cz",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "sportisimo",
-    "color": "#2b6cb0"
+    "abbr": "SP",
+    "wiki_url": ""
   },
   {
     "name": "Starbucks",
     "program": "Starbucks Rewards",
     "domain": "starbucks.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Starbucks_Corporation_Logo_2011.svg",
+    "color": "#2f855a",
     "slug": "starbucks",
-    "color": "#2f855a"
+    "abbr": "ST",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Starbucks_Corporation_Logo_2011.svg"
   },
   {
     "name": "Super zoo",
     "program": "Super zoo family",
     "domain": "superzoo.cz",
-    "category": "chovatelske_potreby_deti_a_ostatni",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "super-zoo",
-    "color": "#c53030"
+    "abbr": "SZ",
+    "wiki_url": ""
   },
   {
     "name": "Takko Fashion",
     "program": "Takko Friends",
     "domain": "takko.com",
-    "category": "moda_obuv_a_sport",
+    "wiki_file": "Takko_logo.svg",
+    "color": "#2b6cb0",
     "slug": "takko-fashion",
-    "color": "#b7791f"
+    "abbr": "TF",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Takko_logo.svg"
   },
   {
     "name": "Tchibo",
     "program": "TchiboCard",
     "domain": "tchibo.cz",
-    "category": "cerpaci_stanice_a_gastro",
+    "wiki_file": "Tchibo_logo.svg",
+    "color": "#2b6cb0",
     "slug": "tchibo",
-    "color": "#6b46c1"
+    "abbr": "TC",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tchibo_logo.svg"
   },
   {
     "name": "Tesco",
     "program": "Clubcard",
     "domain": "itesco.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Tesco_2026_logo.svg",
+    "color": "#00539f",
     "slug": "tesco",
-    "color": "#2c7a7b"
+    "abbr": "TE",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesco_2026_logo.svg"
   },
   {
     "name": "Tescoma",
     "program": "Tescoma Club",
     "domain": "tescoma.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#2b6cb0",
     "slug": "tescoma",
-    "color": "#4a5568"
+    "abbr": "TE",
+    "wiki_url": ""
   },
   {
     "name": "Teta drogerie",
     "program": "Teta klub",
     "domain": "tetadrogerie.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "",
+    "color": "#c56b54",
     "slug": "teta-drogerie",
-    "color": "#2b6cb0"
+    "abbr": "TD",
+    "wiki_url": ""
   },
   {
     "name": "XXXLutz",
     "program": "XXXL hit karta",
     "domain": "xxxlutz.cz",
-    "category": "nabytek_hobby_a_dum",
+    "wiki_file": "",
+    "color": "#c53030",
     "slug": "xxxlutz",
-    "color": "#2f855a"
+    "abbr": "XX",
+    "wiki_url": ""
   },
   {
     "name": "Yves Rocher",
     "program": "Věrnostní program",
     "domain": "yves-rocher.cz",
-    "category": "drogerie_a_lekarny",
+    "wiki_file": "Yves_Rocher_logo.svg",
+    "color": "#2f855a",
     "slug": "yves-rocher",
-    "color": "#c53030"
+    "abbr": "YR",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yves_Rocher_logo.svg"
   },
   {
     "name": "Žabka",
     "program": "Žabka",
     "domain": "izabka.cz",
-    "category": "supermarkety_a_potraviny",
+    "wiki_file": "Zabka_logo.svg",
+    "color": "#2f855a",
     "slug": "zabka",
-    "color": "#b7791f"
+    "abbr": "ZA",
+    "wiki_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zabka_logo.svg"
   }
 ];
 
@@ -781,13 +956,19 @@ function findStoreMeta(name) {
   ) || null;
 }
 
-function getLogoSrc(name) {
+// Vrací URL loga z Wikimedia Commons (když je online) se sjednoceným lokálním fallbackem
+function getUnifiedLogoUrl(name) {
   const meta = findStoreMeta(name);
-  if (meta && meta.slug) {
-    return `./logos/${meta.slug}.svg`;
+  const localFallback = meta && meta.slug ? `./logos/${meta.slug}.svg` : (slugify(name) ? `./logos/${slugify(name)}.svg` : './icon.svg');
+  if (navigator.onLine && meta && meta.wiki_url) {
+    return { primary: meta.wiki_url, fallback: localFallback };
   }
-  const s = slugify(name);
-  return s ? `./logos/${s}.svg` : './icon.svg';
+  return { primary: localFallback, fallback: './icon.svg' };
+}
+
+function renderUnifiedLogoHtml(name, className = 'brand-logo-frame') {
+  const urls = getUnifiedLogoUrl(name);
+  return `<span class="${className}"><img src="${escapeHtml(urls.primary)}" data-fallback="${escapeHtml(urls.fallback)}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${escapeHtml(name)}" /></span>`;
 }
 
 function getBrandColor(name) {
@@ -795,7 +976,6 @@ function getBrandColor(name) {
   return meta ? meta.color : '#2b6cb0';
 }
 
-// Naplnění výběru obchodů podle abecedy
 function populateStoreSelect() {
   const sel = document.getElementById('presetStore');
   CATALOG_STORES.forEach(store => {
@@ -807,7 +987,6 @@ function populateStoreSelect() {
 }
 populateStoreSelect();
 
-// Vykreslení naposledy používaných karet v kroužcích nahoře
 function renderRecentCircles() {
   const items = recentIds
     .map(id => cards.find(c => c.id === id))
@@ -822,12 +1001,13 @@ function renderRecentCircles() {
   recentCircles.innerHTML = '';
 
   items.forEach(card => {
+    const urls = getUnifiedLogoUrl(card.name);
     const btn = document.createElement('button');
     btn.className = 'recent-circle-item';
     btn.style.setProperty('--ring-color', getBrandColor(card.name));
     btn.innerHTML = `
       <span class="recent-circle-ring">
-        <img src="${escapeHtml(getLogoSrc(card.name))}" alt="${escapeHtml(card.name)}" />
+        <img src="${escapeHtml(urls.primary)}" data-fallback="${escapeHtml(urls.fallback)}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${escapeHtml(card.name)}" />
       </span>
       <span class="recent-circle-name">${escapeHtml(card.name)}</span>
     `;
@@ -836,13 +1016,11 @@ function renderRecentCircles() {
   });
 }
 
-// Vykreslení hlavního seznamu: všechny obchody/karty podle abecedy s logem
 function renderCards(filter = '') {
   renderRecentCircles();
   cardsGrid.innerHTML = '';
 
   const q = filter.trim().toLowerCase();
-
   const entries = [];
   const addedNames = new Set();
 
@@ -850,9 +1028,7 @@ function renderCards(filter = '') {
     entries.push({
       type: 'saved',
       name: card.name,
-      cardId: card.id,
-      value: card.value,
-      logo: getLogoSrc(card.name)
+      cardId: card.id
     });
     addedNames.add(card.name.trim().toLowerCase());
   });
@@ -861,9 +1037,7 @@ function renderCards(filter = '') {
     if (!addedNames.has(store.name.trim().toLowerCase())) {
       entries.push({
         type: 'catalog',
-        name: store.name,
-        program: store.program,
-        logo: `./logos/${store.slug}.svg`
+        name: store.name
       });
     }
   });
@@ -883,7 +1057,7 @@ function renderCards(filter = '') {
     const btn = document.createElement('button');
     btn.className = 'store-tile';
     btn.innerHTML = `
-      <img class="store-tile-logo" src="${escapeHtml(entry.logo)}" alt="${escapeHtml(entry.name)}" />
+      ${renderUnifiedLogoHtml(entry.name)}
       <span class="store-tile-name">${escapeHtml(entry.name)}</span>
       <span class="store-tile-status ${entry.type === 'saved' ? 'has-card' : ''}">${entry.type === 'saved' ? 'Uložená karta' : 'Přidat kartu'}</span>
     `;
@@ -898,7 +1072,6 @@ function renderCards(filter = '') {
   });
 }
 
-// Vykreslení čárového nebo QR kódu
 function renderCleanCode(container, format, value, size = 220) {
   container.innerHTML = '';
   if (!value) return;
@@ -947,7 +1120,6 @@ function renderCleanCode(container, format, value, size = 220) {
   }
 }
 
-// Detail karty: logo těsně nad čárovým kódem
 function openCardView(id) {
   const card = cards.find(c => c.id === id);
   if (!card) return;
@@ -958,8 +1130,8 @@ function openCardView(id) {
 
   const logoAbove = document.getElementById('viewLogoAboveCode');
   logoAbove.innerHTML = `
-    <img src="${escapeHtml(getLogoSrc(card.name))}" alt="${escapeHtml(card.name)}" />
-    <span>${escapeHtml(card.name)}</span>
+    ${renderUnifiedLogoHtml(card.name)}
+    <span class="store-heading">${escapeHtml(card.name)}</span>
   `;
 
   const codeArea = document.getElementById('codeDisplayArea');
@@ -971,7 +1143,6 @@ function openCardView(id) {
   viewModal.classList.remove('hidden');
 }
 
-// Živý náhled ve formuláři
 function updateLivePreview() {
   const name = document.getElementById('storeName').value.trim();
   const value = document.getElementById('codeValueInput').value.trim();
@@ -988,8 +1159,8 @@ function updateLivePreview() {
 
   previewBox.classList.remove('hidden');
   logoAbove.innerHTML = `
-    <img src="${escapeHtml(getLogoSrc(name))}" alt="${escapeHtml(name)}" />
-    <span>${escapeHtml(name || 'Karta')}</span>
+    ${renderUnifiedLogoHtml(name)}
+    <span class="store-heading">${escapeHtml(name || 'Karta')}</span>
   `;
   renderCleanCode(renderArea, format, value, 160);
   numArea.textContent = value;
@@ -1001,7 +1172,6 @@ document.querySelectorAll('input[name="codeFormat"]').forEach(r => {
   r.addEventListener('change', updateLivePreview);
 });
 
-// Automatické rozpoznání obchodu z načteného kódu nebo názvu souboru
 function detectStoreName(rawValue, fileName = '') {
   const combined = `${rawValue || ''} ${fileName || ''}`.toLowerCase();
   for (const store of CATALOG_STORES) {
@@ -1317,7 +1487,6 @@ document.getElementById('btnDeleteCard').addEventListener('click', () => {
   }
 });
 
-// Přejetí prstem dolů na hlavní obrazovce otevře vyhledávací okénko
 let touchStartY = 0;
 let touchStartScrollTop = 0;
 
@@ -1350,7 +1519,6 @@ document.getElementById('btnClearSearch').addEventListener('click', () => {
   searchDrawer.classList.add('hidden');
 });
 
-// Export a Import zálohy
 document.getElementById('btnExport').addEventListener('click', () => {
   const dataStr = JSON.stringify(cards, null, 2);
   const blob = new Blob([dataStr], { type: 'application/json' });
