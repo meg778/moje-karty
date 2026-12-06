@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moje-karty-offline-v12';
+const CACHE_NAME = 'moje-karty-offline-v13';
 
 const LOCAL_ASSETS = [
   './',

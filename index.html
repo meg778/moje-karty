@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f7f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Karty</title>
+  <title>Moje karty</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="style.css" />
@@ -16,10 +16,11 @@
 </head>
 <body>
 
+  <!-- HLAVNÍ OBRAZOVKA -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <h1>Karty</h1>
+        <h1 id="mainHeaderTitle">Moje karty</h1>
         <span id="offlineBadge" class="offline-badge hidden">Offline</span>
       </div>
       <div class="topbar-actions">
@@ -34,6 +35,7 @@
   </header>
 
   <main id="mainScrollArea" class="container">
+    <!-- Vyhledávací okénko otevřené přejetím prstem dolů -->
     <div id="searchDrawer" class="search-drawer hidden">
       <div class="search-wrapper">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -42,18 +44,53 @@
       </div>
     </div>
 
-    <section id="recentSection" class="recent-section hidden">
-      <div class="section-label">Naposledy použité</div>
-      <div id="recentCircles" class="recent-circles"></div>
-    </section>
+    <!-- ZÁLOŽKA 1: MOJE KARTY -->
+    <div id="tabMyCards">
+      <!-- Naposledy používané karty v kroužcích -->
+      <section id="recentSection" class="recent-section hidden">
+        <div class="section-label">Naposledy použité</div>
+        <div id="recentCircles" class="recent-circles"></div>
+      </section>
 
-    <section>
-      <div class="section-label">Obchody a karty (A–Z)</div>
-      <div id="cardsGrid" class="cards-grid"></div>
-    </section>
+      <!-- Pouze uložené karty uživatele -->
+      <section>
+        <div id="myCardsLabel" class="section-label">Uložené karty</div>
+        <div id="myCardsGrid" class="cards-grid"></div>
+      </section>
+    </div>
+
+    <!-- ZÁLOŽKA 2: PŘIDAT KARTU (VÝBĚR OBCHODU NEBO FOTOAPARÁT) -->
+    <div id="tabAddCard" class="hidden">
+      <button type="button" id="btnStartScanFromTab" class="scan-hero-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <div class="scan-hero-text">
+          <strong>Naskenovat fotoaparátem nebo ze snímku</strong>
+          <span>Automaticky načte kód i barvu karty</span>
+        </div>
+      </button>
+
+      <button type="button" id="btnCustomCardFromTab" class="btn-outline-dark" style="margin-top: 10px; margin-bottom: 18px;">
+        + Napsat vlastní název obchodu ručně
+      </button>
+
+      <div class="section-label">Nebo vyberte obchod ze seznamu (A–Z)</div>
+      <div id="catalogGrid" class="cards-grid"></div>
+    </div>
   </main>
 
-  <!-- DETAIL KARTY: POUZE NÁZEV TĚSNĚ NAD KÓDEM (BEZ LOGA VEDLE NÁZVU) -->
+  <!-- SPODNÍ NAVIGAČNÍ LIŠTA SE ZÁLOŽKAMI -->
+  <nav class="bottom-tabbar" aria-label="Hlavní navigace">
+    <button type="button" id="navMyCards" class="tab-item active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+      <span>Moje karty</span>
+    </button>
+    <button type="button" id="navAddCard" class="tab-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      <span>Přidat kartu</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: DETAIL KARTY (POUZE HŮLKOVÝ NÁZEV TĚSNĚ NAD KÓDEM) -->
   <div id="viewModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseView" class="btn-pill">
@@ -74,7 +111,7 @@
     </div>
   </div>
 
-  <!-- PŘIDÁNÍ / ÚPRAVA KARTY -->
+  <!-- MODAL 2: KROKOVÉ PŘIDÁNÍ / ÚPRAVA KARTY -->
   <div id="formModal" class="modal hidden">
     <div class="modal-header">
       <button id="btnCloseForm" class="btn-pill">
@@ -85,43 +122,38 @@
       <div style="width: 72px;"></div>
     </div>
 
-    <!-- KROK 1: FOTOAPARÁT (S MOŽNOSTÍ VZÍT BARVU Z KARTY) NEBO SNÍMEK -->
+    <!-- KROK 1: FOTOAPARÁT NEBO NAHRÁNÍ SNÍMKU (BARVA SE BERE AUTOMATICKY) -->
     <div id="stepCamera" class="form-body">
       <div class="form-card">
-        <div class="step-tag">Krok 1 · Fotoaparát nebo snímek</div>
+        <div class="step-tag">Fotoaparát nebo snímek</div>
         <h3 class="step-heading">Namiřte na kód karty</h3>
         <p class="helper-text" style="margin-top:0; margin-bottom:14px;">
-          Barvu lze vybrat z karty ve fotoaparátu, extrahovat ze snímku nebo nastavit v paletě.
+          Kód i barva karty se z obrazu převezmou automaticky.
         </p>
 
         <div class="camera-viewport-wrap">
           <video id="cameraVideo" playsinline muted autoplay class="camera-video"></video>
-          <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
           <div class="camera-reticle" aria-hidden="true"></div>
-        </div>
-
-        <div class="camera-actions-row">
-          <button type="button" id="btnPickColorFromCamera" class="btn-secondary">
-            Vzít barvu z karty v kameře
-          </button>
         </div>
 
         <div id="cameraStatus" class="scan-status loading">
           Spouštím fotoaparát...
         </div>
 
-        <label class="btn-secondary" style="margin-top: 12px;">
-          Vybrat snímek z galerie
-          <input type="file" id="codeImageInput" accept="image/*" hidden />
-        </label>
+        <div class="camera-actions-grid">
+          <label class="btn-secondary">
+            Vybrat snímek z galerie
+            <input type="file" id="codeImageInput" accept="image/*" hidden />
+          </label>
+        </div>
       </div>
 
       <button type="button" id="btnSwitchToManual" class="btn-outline-dark">
-        Vyplnit ručně bez fotky
+        Zadat kód ručně bez fotoaparátu
       </button>
     </div>
 
-    <!-- KROK 2: NÁZEV OBCHODU, PALETA BARVY + KAPÁTKO / EXTRAKCE Z KARTY, KÓD -->
+    <!-- KROK 2: VÝBĚR OBCHODU, CELÁ PALETA S KAPÁTKEM A KÓD -->
     <form id="cardForm" class="form-body hidden">
       <input type="hidden" id="cardId" />
 
@@ -134,32 +166,32 @@
       <div class="form-card">
         <label class="field-label">Obchod</label>
         <select id="presetStore" class="input-field">
-          <option value="">— Vybrat ze seznamu nebo napsat vlastní —</option>
+          <option value="">— Vybrat obchod nebo napsat vlastní —</option>
         </select>
 
-        <input type="text" id="storeName" class="input-field" placeholder="Nebo napište název obchodu..." required />
+        <input type="text" id="storeName" class="input-field" placeholder="Napsat vlastní název obchodu..." required />
 
-        <label class="field-label" style="margin-top: 14px;">Barva karty (paleta, kapátko nebo extrakce z karty)</label>
+        <label class="field-label" style="margin-top: 14px;">Barva karty (celá paleta a kapátko)</label>
 
-        <div class="palette-controls">
-          <label class="full-palette-box" title="Celá barevná paleta">
+        <div class="full-palette-box">
+          <label class="palette-picker-trigger" title="Otevřít celou paletu barev">
+            <span id="colorChip" class="color-chip"></span>
+            <span class="palette-text">
+              <strong>Vybrat z celé palety</strong>
+              <small id="colorHexLabel">#1D4ED8</small>
+            </span>
             <input type="color" id="storeColor" value="#1d4ed8" />
-            <span class="palette-preview-chip" id="colorChip"></span>
-            <span class="palette-hex-label" id="colorHexLabel">#1D4ED8</span>
           </label>
 
-          <button type="button" id="btnEyedropper" class="btn-tool-pill">
-            Kapátko
-          </button>
-
-          <button type="button" id="btnExtractFromSource" class="btn-tool-pill">
-            Vzít z karty
+          <button type="button" id="btnEyedropper" class="eyedropper-btn" title="Kapátko – nabrat přesnou barvu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"></path><path d="M3 21v-3l9-9"></path><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"></path></svg>
+            <span>Kapátko</span>
           </button>
         </div>
 
-        <!-- Interaktivní vzorník barev z nahraného snímku nebo kamery pro přesné kliknutí -->
-        <div id="sampledPaletteRow" class="sampled-palette hidden">
-          <span class="sampled-label">Barvy z karty:</span>
+        <!-- Barvy automaticky extrahované ze snímku nebo fotoaparátu -->
+        <div id="sampledPaletteRow" class="sampled-row hidden">
+          <span class="sampled-label">Barvy automaticky načtené z karty:</span>
           <div id="sampledSwatches" class="sampled-swatches"></div>
         </div>
       </div>
@@ -180,6 +212,7 @@
 
         <input type="text" id="codeValueInput" class="input-field code-input-mono" placeholder="Číslo karty nebo obsah kódu" required />
 
+        <!-- Živý náhled: pouze hůlkový název nad kódem -->
         <div id="liveCodePreviewBox" class="live-preview-box hidden">
           <div id="liveBadgeAboveCode" class="badge-above-code"></div>
           <div id="liveCodeRender" class="live-code-render"></div>

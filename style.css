@@ -23,7 +23,7 @@ body {
   margin: 0;
   background-color: var(--bg-page);
   color: var(--text-main);
-  padding-bottom: 48px;
+  padding-bottom: 92px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -110,6 +110,87 @@ body {
   max-width: 580px;
   margin: 0 auto;
   padding: 14px 20px;
+}
+
+/* Spodní navigační lišta se záložkami */
+.bottom-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: center;
+  z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tab-item {
+  flex: 1;
+  max-width: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-item.active {
+  color: var(--accent);
+}
+
+.tab-item svg {
+  transition: transform 0.12s ease;
+}
+
+.tab-item:active svg {
+  transform: scale(0.92);
+}
+
+/* Horní akce v záložce Přidat kartu */
+.scan-hero-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.22);
+  cursor: pointer;
+  text-align: left;
+}
+
+.scan-hero-btn:active {
+  transform: scale(0.98);
+}
+
+.scan-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scan-hero-text strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.scan-hero-text span {
+  font-size: 0.82rem;
+  opacity: 0.9;
 }
 
 .search-drawer {
@@ -212,7 +293,7 @@ body {
   border-radius: 999px;
   background: var(--ring-color, #1d4ed8);
   color: #ffffff;
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -236,7 +317,23 @@ body {
   white-space: nowrap;
 }
 
-/* Hlavní dlaždice obchodů a karet (A–Z) s hůlkovým názvem */
+/* Prázdný stav Moje karty */
+.empty-cards-box {
+  grid-column: 1 / -1;
+  background: var(--bg-surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.empty-cards-box p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* Dlaždice karet */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -256,7 +353,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 124px;
+  min-height: 112px;
   transition: transform 0.12s ease;
 }
 
@@ -264,7 +361,7 @@ body {
   transform: scale(0.97);
 }
 
-/* Ikonka s hůlkovým písmem názvu (bez loga vedle názvu) */
+/* Ikonka pouze s hůlkovým písmem názvu */
 .caps-icon-badge {
   display: inline-flex;
   align-items: center;
@@ -272,11 +369,11 @@ body {
   min-width: 96px;
   max-width: 100%;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 13px;
   background: var(--badge-bg, #1d4ed8);
   color: var(--badge-fg, #ffffff);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -328,7 +425,7 @@ body {
 
 .badge-above-code .caps-icon-badge {
   font-size: 1.15rem;
-  padding: 10px 22px;
+  padding: 10px 24px;
   min-height: 48px;
   border-radius: 14px;
 }
@@ -359,82 +456,93 @@ body {
   word-break: break-all;
 }
 
-/* Paleta barev, kapátko a extrakce ze snímku / fotoaparátu */
-.palette-controls {
+/* Celá paleta barev s kapátkem */
+.full-palette-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.palette-picker-trigger {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.full-palette-box {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 12px;
+  padding: 10px 14px;
   background: var(--bg-page);
   border: 1px solid var(--border-soft);
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
-  flex: 1;
-  min-width: 140px;
+  position: relative;
 }
 
-.full-palette-box input[type="color"] {
+.palette-picker-trigger input[type="color"] {
   position: absolute;
   inset: 0;
-  opacity: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 
-.palette-preview-chip {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+.color-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: #1d4ed8;
   border: 1px solid rgba(0, 0, 0, 0.12);
   flex-shrink: 0;
 }
 
-.palette-hex-label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86rem;
-  font-weight: 700;
+.palette-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.palette-text strong {
+  font-size: 0.94rem;
   color: var(--text-main);
 }
 
-.btn-tool-pill {
-  padding: 10px 12px;
-  background: var(--bg-subtle);
-  color: var(--text-main);
+.palette-text small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.eyedropper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  background: var(--bg-page);
   border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  font-size: 0.88rem;
+  border-radius: 14px;
+  color: var(--text-main);
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.btn-tool-pill:active {
-  transform: scale(0.97);
+.eyedropper-btn:active {
+  transform: scale(0.96);
 }
 
-.sampled-palette {
+.sampled-row {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--border-soft);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .sampled-label {
-  font-size: 0.82rem;
+  display: block;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .sampled-swatches {
@@ -444,16 +552,19 @@ body {
 }
 
 .sampled-swatch {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
   cursor: pointer;
 }
 
-.camera-actions-row {
-  margin-top: 10px;
+.camera-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* Tlačítka a modály */
@@ -464,7 +575,7 @@ body {
   gap: 8px;
   width: 100%;
   padding: 16px 20px;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   font-weight: 700;
   border: none;
   border-radius: var(--radius-md);

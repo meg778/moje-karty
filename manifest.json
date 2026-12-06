@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Karty",
-  "short_name": "Karty",
+  "name": "Moje karty",
+  "short_name": "Moje karty",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
